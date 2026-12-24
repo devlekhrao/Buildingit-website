@@ -80,11 +80,11 @@ export default function Home() {
     <SiteChrome>
       {/* SCROLLABLE HERO SECTION */}
       <section className="border-b border-black/15 w-full relative blueprint-bg-light">
-        <div className="p-8 md:p-16 lg:p-24 flex flex-col justify-center min-h-[72vh] md:min-h-[82vh]">
-          <p className="text-gray-500 font-mono text-xs md:text-sm tracking-[0.2em] uppercase mb-6">
+        <div className="px-6 py-16 sm:p-12 md:p-16 lg:p-24 flex flex-col justify-center min-h-[60vh] md:min-h-[82vh]">
+          <p className="text-gray-500 font-mono text-xs md:text-sm tracking-[0.2em] uppercase mb-5 md:mb-6">
             buildingit Private Limited — Exploring New Opportunities
           </p>
-          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-bold tracking-display leading-[0.92] text-black max-w-6xl mb-8">
+          <h1 className="text-4xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-bold tracking-display leading-[0.95] md:leading-[0.92] text-black max-w-6xl mb-6 md:mb-8">
             Building super-intelligence for every business domain.
           </h1>
           <p className="text-base md:text-xl text-gray-600 max-w-3xl leading-relaxed mb-12">

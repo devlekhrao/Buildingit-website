@@ -271,19 +271,19 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
               : "opacity-0 scale-95 pointer-events-none"
           }`}
         >
-          <p className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-black text-center max-w-4xl">
+          <p className="text-xl sm:text-4xl md:text-5xl font-bold tracking-tight text-black text-center max-w-4xl px-2">
             Building super-intelligence for every business domain
           </p>
 
-          <div className="flex items-end gap-5 sm:gap-8 px-8 sm:px-14 py-6 sm:py-10 rounded-[42px] bg-white/70 backdrop-blur-2xl border border-black/10 shadow-[0_25px_70px_rgba(0,0,0,0.12)]">
+          <div className="flex items-end gap-2 sm:gap-8 px-3.5 sm:px-14 py-4 sm:py-10 rounded-[26px] sm:rounded-[42px] bg-white/70 backdrop-blur-2xl border border-black/10 shadow-[0_25px_70px_rgba(0,0,0,0.12)] max-w-full">
             {INTRO_LOGOS.map((logo, i) => {
               const focusIdx = hoveredDockIdx !== null ? hoveredDockIdx : activeWaveIdx;
               const dist = focusIdx >= 0 ? Math.abs(focusIdx - i) : 99;
               const isActive = dist === 0;
               const scale =
-                dist === 0 ? 1.32 : dist === 1 ? 1.14 : dist === 2 ? 1.04 : 1;
+                dist === 0 ? 1.28 : dist === 1 ? 1.12 : dist === 2 ? 1.03 : 1;
               const translateY =
-                dist === 0 ? -24 : dist === 1 ? -10 : dist === 2 ? -3 : 0;
+                dist === 0 ? -16 : dist === 1 ? -7 : dist === 2 ? -2 : 0;
 
               return (
                 <div
@@ -298,12 +298,12 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
                   }}
                 >
                   {isActive && (
-                    <span className="absolute -top-11 px-3 py-1 rounded-lg bg-black text-white text-xs font-medium whitespace-nowrap shadow-md">
+                    <span className="absolute -top-9 sm:-top-11 px-2.5 sm:px-3 py-1 rounded-lg bg-black text-white text-[10px] sm:text-xs font-medium whitespace-nowrap shadow-md">
                       {logo.name}
                     </span>
                   )}
                   <div
-                    className={`w-20 h-20 sm:w-28 sm:h-28 rounded-[28px] border flex items-center justify-center p-4 sm:p-5 transition-colors duration-300 ${
+                    className={`w-10 h-10 sm:w-28 sm:h-28 rounded-[12px] sm:rounded-[28px] border flex items-center justify-center p-1.5 sm:p-5 transition-colors duration-300 ${
                       isActive
                         ? "bg-black border-black shadow-[0_14px_32px_rgba(0,0,0,0.28)]"
                         : "bg-white border-black/15 shadow-[0_8px_20px_rgba(0,0,0,0.08)]"

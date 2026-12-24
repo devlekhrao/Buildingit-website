@@ -1,5 +1,6 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
+import { Menu, X } from "lucide-react";
 
 interface SiteChromeProps {
   children: ReactNode;
@@ -28,6 +29,7 @@ const NAV_LINKS = [
 
 export function SiteChrome({ children }: SiteChromeProps) {
   const [location] = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinkClass = (path: string) =>
     `transition-colors ${
@@ -83,21 +85,46 @@ export function SiteChrome({ children }: SiteChromeProps) {
 
       <div className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white flex flex-col">
         {/* NAVBAR */}
-        <header className="grid grid-cols-1 md:grid-cols-12 border-b border-black/15 w-full sticky top-0 bg-white/95 backdrop-blur-md z-50 h-20">
-          <div className="md:col-span-3 border-b md:border-b-0 md:border-r border-black/15 px-6 md:px-8 h-full flex items-center justify-between md:justify-start">
-            <Link href="/">
+        <header className="grid grid-cols-1 md:grid-cols-12 border-b border-black/15 w-full sticky top-0 bg-white/95 backdrop-blur-md z-50 min-h-16 md:h-20">
+          <div className="md:col-span-3 md:border-r border-black/15 px-5 md:px-8 h-16 md:h-full flex items-center justify-between md:justify-start">
+            <Link href="/" onClick={() => setMobileMenuOpen(false)}>
               <img
                 src="/logo.png"
                 alt="buildingit"
-                className="h-8 md:h-9 object-contain cursor-pointer"
+                className="h-7 md:h-9 object-contain cursor-pointer"
               />
             </Link>
-            <div className="flex md:hidden items-center gap-4 text-[10px] font-mono uppercase tracking-widest text-gray-500">
-              <Link href="/apps" className="hover:text-black">Apps</Link>
-              <Link href="/founders" className="hover:text-black">Founders</Link>
-              <Link href="/investor" className="hover:text-black">Investor</Link>
-            </div>
+            <button
+              type="button"
+              aria-label="Toggle navigation menu"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="md:hidden p-2 -mr-2 text-black hover:bg-black/5 rounded-lg transition-colors"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
+
+          {mobileMenuOpen && (
+            <div className="md:hidden border-t border-black/15 bg-white px-5 py-6 flex flex-col gap-4 text-base font-sans font-medium">
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`py-2 border-b border-black/10 ${navLinkClass(item.href)}`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/investor"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-2 text-center py-3 bg-black text-white text-sm font-medium tracking-wide"
+              >
+                Investor Portal →
+              </Link>
+            </div>
+          )}
 
           <nav className="hidden md:flex md:col-span-6 border-r border-black/15 px-8 h-full items-center justify-center gap-8 text-sm md:text-base font-sans font-medium tracking-wide">
             {NAV_LINKS.map((item) => (
