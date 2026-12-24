@@ -11,13 +11,21 @@ const SUFFIXES = [
   "ecosystems.",
 ];
 
+const INTRO_LOGOS = [
+  { name: "Empty OS", key: "empty" },
+  { name: "Black Hole", key: "Ethan" },
+  { name: "Three Pillars", key: "threepillars" },
+  { name: "Jyanipur", key: "jyanipur" },
+  { name: "ZX", key: "zx" },
+  { name: "Grid", key: "grid" },
+  { name: "FirstFeedback", key: "firstfeedback" },
+];
+
 type Stage = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
-// Slightly extended interval for a more deliberate, readable spin
-const SUFFIX_INTERVAL_MS = 750; 
+const SUFFIX_INTERVAL_MS = 750;
 const SUFFIX_CYCLE_MS = SUFFIX_INTERVAL_MS * SUFFIXES.length;
 
-// A custom "spring" bezier that decelerates beautifully and settles smoothly
 const EASE_SPRING = "cubic-bezier(0.175, 0.885, 0.32, 1.1)";
 const EASE_SMOOTH = "cubic-bezier(0.22, 1, 0.36, 1)";
 const TYPE_WORD_MS = 400;
@@ -30,6 +38,9 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
   const [stage, setStage] = useState<Stage>(0);
   const [suffixIdx, setSuffixIdx] = useState(0);
   const [typedWords, setTypedWords] = useState(0);
+  const [showLogos, setShowLogos] = useState(false);
+  const [activeWaveIdx, setActiveWaveIdx] = useState<number>(-1);
+  const [hoveredDockIdx, setHoveredDockIdx] = useState<number | null>(null);
   const [flying, setFlying] = useState(false);
   const completedRef = useRef(false);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -41,23 +52,29 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       finish();
       return;
     }
 
     const t = timersRef.current;
 
-    const tSuffixStart = 600; 
-    const tSuffixEnd = tSuffixStart + SUFFIX_CYCLE_MS; 
-    const tBoxHide = tSuffixEnd; 
-    const tHeadline = tBoxHide + 600; 
-    const tType1 = tHeadline + TYPE_WORD_MS * 1; 
-    const tType2 = tHeadline + TYPE_WORD_MS * 2; 
-    const tType3 = tHeadline + TYPE_WORD_MS * 3; 
-    const tFly = tType3 + 1200; 
-    const tOverlayOut = tFly + 800; 
-    const tDone = tOverlayOut + 600;
+    const tSuffixStart = 600;
+    const tSuffixEnd = tSuffixStart + SUFFIX_CYCLE_MS;
+    const tBoxHide = tSuffixEnd;
+    const tHeadline = tBoxHide + 600;
+    const tType1 = tHeadline + TYPE_WORD_MS * 1;
+    const tType2 = tHeadline + TYPE_WORD_MS * 2;
+    const tType3 = tHeadline + TYPE_WORD_MS * 3;
+    const tFly = tType3 + 900;
+    const tDockIn = tFly + 700;
+    const waveStepMs = 650;
+    const waveStartOffset = 400;
+    const tDockOut = tDockIn + waveStartOffset + INTRO_LOGOS.length * waveStepMs + 900;
+    const tDone = tDockOut + 600;
 
     t.push(setTimeout(() => setStage(1), tSuffixStart));
     t.push(setTimeout(() => setStage(2), tBoxHide));
@@ -67,7 +84,12 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
     t.push(setTimeout(() => setTypedWords(3), tType3));
     t.push(setTimeout(() => setStage(6), tFly));
     t.push(setTimeout(() => setFlying(true), tFly + 50));
-    t.push(setTimeout(() => setStage(7), tOverlayOut));
+    t.push(setTimeout(() => setShowLogos(true), tDockIn));
+    INTRO_LOGOS.forEach((_, idx) => {
+      t.push(setTimeout(() => setActiveWaveIdx(idx), tDockIn + waveStartOffset + idx * waveStepMs));
+    });
+    t.push(setTimeout(() => setActiveWaveIdx(-1), tDockIn + waveStartOffset + INTRO_LOGOS.length * waveStepMs + 300));
+    t.push(setTimeout(() => setStage(7), tDockOut));
     t.push(setTimeout(() => finish(), tDone));
 
     return () => t.forEach(clearTimeout);
@@ -91,91 +113,94 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
   const slotMachineVisible = stage === 1;
   const pillRowVisible = stage >= 3;
 
-  // Mathematically derived cylinder geometry
-  // For 8 items in a 1.4em high container: radius ≈ (1.4 / 2) / Math.tan(Math.PI / 8) ≈ 1.69em
   const anglePerItem = 360 / SUFFIXES.length;
-  const cylinderRadius = "1.7em"; 
+  const cylinderRadius = "1.7em";
 
   return (
     <>
       <style>{`
-        /* Architectural Grid Background (Matched to Home/Privacy) */
-        .blueprint-bg {
+        .blueprint-bg-intro {
           background-image: 
-            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
           background-size: 24px 24px;
         }
       `}</style>
 
       <div
-        className={`fixed inset-0 z-[100] overflow-hidden select-none transition-opacity duration-1000 bg-black ${
+        className={`fixed inset-0 z-[100] overflow-hidden select-none transition-opacity duration-1000 bg-white ${
           stage === 7 ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       >
-        <div className="absolute inset-0 blueprint-bg"></div>
+        <div className="absolute inset-0 blueprint-bg-intro" />
 
-        <div 
+        <div
           className="absolute inset-0 flex flex-col items-center justify-center px-4 z-10"
           style={{
-            transform: flying ? "translateY(40px) scale(0.98)" : "translateY(0px) scale(1)",
+            transform: flying
+              ? "translateY(40px) scale(0.98)"
+              : "translateY(0px) scale(1)",
             opacity: flying ? 0 : 1,
             transition: `transform 1s ${EASE_SMOOTH}, opacity 0.8s ease-out`,
             willChange: "transform, opacity",
           }}
         >
-          <div className="flex flex-col items-start w-full max-w-max mx-auto drop-shadow-sm">
-            
+          <div className="flex flex-col items-start w-full max-w-max mx-auto">
             <div className="flex items-center">
-              <span className="text-[6.5vw] sm:text-7xl lg:text-[5.5rem] font-bold tracking-tight text-white whitespace-nowrap">
+              <span className="text-[6.5vw] sm:text-7xl lg:text-[5.5rem] font-bold tracking-tight text-black whitespace-nowrap">
                 You name it.
               </span>
-              
-              <div 
+
+              <div
                 className={`transition-all duration-700 flex items-center ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  slotMachineVisible ? "max-w-[900px] opacity-100 ml-2 sm:ml-5" : "max-w-0 opacity-0 ml-0"
+                  slotMachineVisible
+                    ? "max-w-[900px] opacity-100 ml-2 sm:ml-5"
+                    : "max-w-0 opacity-0 ml-0"
                 }`}
               >
-                {/* The Polished Black Pill Container - Updated for Architectural Look */}
-                <div 
-                  className="bg-black border border-white/20 relative flex items-center box-border"
-                  style={{ 
-                    fontSize: "clamp(1.25rem, 6.5vw, 5.5rem)", 
+                <div
+                  className="bg-white border border-black/15 relative flex items-center box-border"
+                  style={{
+                    fontSize: "clamp(1.25rem, 6.5vw, 5.5rem)",
                     borderRadius: "0.4em",
                     height: "1.45em",
                     perspective: "800px",
-                    boxShadow: "inset 0px 8px 16px rgba(0,0,0,0.8)"
+                    boxShadow: "inset 0px 6px 14px rgba(0,0,0,0.06)",
                   }}
                 >
-                  {/* Invisible spacer defines width */}
                   <span className="font-bold tracking-tighter px-4 sm:px-8 text-transparent select-none pointer-events-none invisible">
                     ecosystems.
                   </span>
 
-                  {/* Refined gradient mask for perfect edge blending */}
-                  <div 
+                  <div
                     className="absolute inset-0 px-4 sm:px-8"
                     style={{
-                      maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,1) 75%, transparent 100%)",
-                      WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,1) 75%, transparent 100%)",
+                      maskImage:
+                        "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,1) 75%, transparent 100%)",
+                      WebkitMaskImage:
+                        "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,1) 75%, transparent 100%)",
                     }}
                   >
-                    <div 
+                    <div
                       className="absolute inset-x-4 sm:inset-x-8 top-0 h-full"
-                      style={{ 
+                      style={{
                         transformStyle: "preserve-3d",
-                        transform: `translateZ(-${cylinderRadius}) rotateX(${suffixIdx * anglePerItem}deg)`,
-                        transition: `transform 650ms ${EASE_SPRING}`
+                        transform: `translateZ(-${cylinderRadius}) rotateX(${
+                          suffixIdx * anglePerItem
+                        }deg)`,
+                        transition: `transform 650ms ${EASE_SPRING}`,
                       }}
                     >
                       {SUFFIXES.map((word, idx) => (
-                        <span 
-                          key={idx} 
-                          className="absolute top-0 left-0 w-full h-full font-bold tracking-tighter text-white flex items-center leading-none"
-                          style={{ 
-                            transform: `rotateX(-${idx * anglePerItem}deg) translateZ(${cylinderRadius})`,
+                        <span
+                          key={idx}
+                          className="absolute top-0 left-0 w-full h-full font-bold tracking-tighter text-black flex items-center leading-none"
+                          style={{
+                            transform: `rotateX(-${
+                              idx * anglePerItem
+                            }deg) translateZ(${cylinderRadius})`,
                             backfaceVisibility: "hidden",
-                            WebkitFontSmoothing: "antialiased"
+                            WebkitFontSmoothing: "antialiased",
                           }}
                         >
                           {word}
@@ -187,15 +212,35 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
               </div>
             </div>
 
-            <div 
+            <div
               className={`flex items-center overflow-hidden transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                pillRowVisible ? "max-h-[300px] opacity-100 mt-2 sm:mt-5" : "max-h-0 opacity-0 mt-0"
+                pillRowVisible
+                  ? "max-h-[300px] opacity-100 mt-2 sm:mt-5"
+                  : "max-h-0 opacity-0 mt-0"
               }`}
             >
               <div className="flex items-center ml-[8vw] sm:ml-28 lg:ml-[11rem]">
-                <span className="text-[6.5vw] sm:text-7xl lg:text-[5.5rem] font-bold tracking-tight text-white flex items-center whitespace-nowrap">
-                  <span style={{ opacity: typedWords >= 1 ? 1 : 0, transform: typedWords >= 1 ? "translateY(0)" : "translateY(10px)", transition: `all 0.4s ${EASE_SMOOTH}` }}>We</span>
-                  <span style={{ opacity: typedWords >= 2 ? 1 : 0, transform: typedWords >= 2 ? "translateY(0)" : "translateY(10px)", transition: `all 0.4s ${EASE_SMOOTH}` }}>&nbsp;are&nbsp;</span>
+                <span className="text-[6.5vw] sm:text-7xl lg:text-[5.5rem] font-bold tracking-tight text-black flex items-center whitespace-nowrap">
+                  <span
+                    style={{
+                      opacity: typedWords >= 1 ? 1 : 0,
+                      transform:
+                        typedWords >= 1 ? "translateY(0)" : "translateY(10px)",
+                      transition: `all 0.4s ${EASE_SMOOTH}`,
+                    }}
+                  >
+                    We
+                  </span>
+                  <span
+                    style={{
+                      opacity: typedWords >= 2 ? 1 : 0,
+                      transform:
+                        typedWords >= 2 ? "translateY(0)" : "translateY(10px)",
+                      transition: `all 0.4s ${EASE_SMOOTH}`,
+                    }}
+                  >
+                    &nbsp;are&nbsp;
+                  </span>
                 </span>
 
                 <div
@@ -206,10 +251,10 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
                     transition: `opacity 0.6s ${EASE_SMOOTH}, transform 0.6s ${EASE_SPRING}`,
                   }}
                 >
-                  <img 
-                    src="/logo.png" 
-                    alt="buildingit" 
-                    className="h-[8vw] sm:h-24 md:h-28 w-auto object-contain invert drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]" 
+                  <img
+                    src="/logo.png"
+                    alt="buildingit"
+                    className="h-[8vw] sm:h-24 md:h-28 w-auto object-contain"
                   />
                 </div>
               </div>
@@ -217,6 +262,79 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
 
           </div>
         </div>
+
+        {/* ACT 2: ON EMPTY WHITE PAGE, BIG GLASSMORPHISM DOCK WITH DARK SQUIRCLE BOXES */}
+        <div
+          className={`absolute inset-0 flex flex-col items-center justify-center gap-10 sm:gap-14 px-4 z-20 transition-all duration-700 ${
+            showLogos && stage !== 7
+              ? "opacity-100 scale-100"
+              : "opacity-0 scale-95 pointer-events-none"
+          }`}
+        >
+          <p className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-black text-center max-w-4xl">
+            Building super-intelligence for every business domain
+          </p>
+
+          <div className="flex items-end gap-5 sm:gap-8 px-8 sm:px-14 py-6 sm:py-10 rounded-[42px] bg-white/70 backdrop-blur-2xl border border-black/10 shadow-[0_25px_70px_rgba(0,0,0,0.12)]">
+            {INTRO_LOGOS.map((logo, i) => {
+              const focusIdx = hoveredDockIdx !== null ? hoveredDockIdx : activeWaveIdx;
+              const dist = focusIdx >= 0 ? Math.abs(focusIdx - i) : 99;
+              const isActive = dist === 0;
+              const scale =
+                dist === 0 ? 1.32 : dist === 1 ? 1.14 : dist === 2 ? 1.04 : 1;
+              const translateY =
+                dist === 0 ? -24 : dist === 1 ? -10 : dist === 2 ? -3 : 0;
+
+              return (
+                <div
+                  key={logo.name}
+                  onMouseEnter={() => setHoveredDockIdx(i)}
+                  onMouseLeave={() => setHoveredDockIdx(null)}
+                  className="relative flex flex-col items-center cursor-pointer"
+                  style={{
+                    transform: `translateY(${translateY}px) scale(${scale})`,
+                    transition: `transform 500ms ${EASE_SPRING}`,
+                    transformOrigin: "bottom center",
+                  }}
+                >
+                  {isActive && (
+                    <span className="absolute -top-11 px-3 py-1 rounded-lg bg-black text-white text-xs font-medium whitespace-nowrap shadow-md">
+                      {logo.name}
+                    </span>
+                  )}
+                  <div
+                    className={`w-20 h-20 sm:w-28 sm:h-28 rounded-[28px] border flex items-center justify-center p-4 sm:p-5 transition-colors duration-300 ${
+                      isActive
+                        ? "bg-black border-black shadow-[0_14px_32px_rgba(0,0,0,0.28)]"
+                        : "bg-white border-black/15 shadow-[0_8px_20px_rgba(0,0,0,0.08)]"
+                    }`}
+                  >
+                    <img
+                      src={
+                        logo.key === "jyanipur"
+                          ? "/logojyanipur.png"
+                          : isActive
+                          ? `/${logo.key}_white.png`
+                          : `/${logo.key}_black.png`
+                      }
+                      alt={logo.name}
+                      className={`w-full h-full object-contain transition-all duration-300 ${
+                        logo.key === "jyanipur" && isActive ? "invert" : ""
+                      }`}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <button
+          onClick={finish}
+          className="fixed bottom-6 right-6 z-20 text-xs uppercase tracking-widest text-gray-500 hover:text-black transition-colors cursor-pointer px-4 py-2 border border-black/15 bg-white/80 backdrop-blur-sm"
+        >
+          Skip Intro →
+        </button>
       </div>
     </>
   );

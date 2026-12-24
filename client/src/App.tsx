@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Switch, Route } from "wouter";
 import Home from "@/pages/Home";
+import Products from "@/pages/Products";
+import Founders from "@/pages/Founders";
+import InvestorPortal from "@/pages/InvestorPortal";
 import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
 import Overview from "@/pages/Overview";
@@ -12,7 +15,6 @@ export default function App() {
     (window.location.hostname.startsWith("policies.") ||
       window.location.hostname.includes("policies"));
 
-  // Check session storage, but automatically bypass intro if landing on the policies subdomain
   const [showIntro, setShowIntro] = useState(() => {
     if (typeof window !== "undefined") {
       const isPolicies =
@@ -33,8 +35,12 @@ export default function App() {
       {showIntro && <IntroSequence onComplete={handleIntroComplete} />}
 
       <Switch>
-        {/* On policies.buildingit.in, root '/' automatically serves the Overview */}
         <Route path="/" component={isPoliciesSubdomain ? Overview : Home} />
+        <Route path="/apps" component={Products} />
+        <Route path="/products" component={Products} />
+        <Route path="/founders" component={Founders} />
+        <Route path="/investor" component={InvestorPortal} />
+        <Route path="/investors" component={InvestorPortal} />
         <Route path="/overview" component={Overview} />
         <Route path="/terms" component={Terms} />
         <Route path="/privacy" component={Privacy} />

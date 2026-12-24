@@ -1,332 +1,236 @@
-import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { SiteChrome } from "@/components/SiteChrome";
 
-const sections = [
-  { id: "intro", title: "Introduction" },
-  { id: "information-we-collect", title: "Information Collected" },
-  { id: "why-we-collect", title: "Why We Collect Data" },
-  { id: "your-controls", title: "Privacy Controls" },
-  { id: "sharing", title: "Information Sharing" },
-  { id: "security", title: "Security Protocols" },
-  { id: "exporting", title: "Export & Deletion" },
-  { id: "retaining", title: "Data Retention" },
-  { id: "compliance", title: "Regulatory Compliance" },
-  { id: "about", title: "About Policy" },
+const SECTIONS = [
+  {
+    id: "introduction",
+    num: "01",
+    title: "Introduction & Scope",
+    paragraphs: [
+      "When you use our services, you're trusting us with your information. We understand this is a big responsibility and work hard to protect your information and put you in control.",
+      "This Privacy Policy is meant to help you understand what information buildingit Private Limited ('buildingit', 'we', 'us') collects, why we collect it, and how you can update, manage, export, and delete your information across our ecosystem: Empty OS, Black Hole Browser, Three Pillars, Jyanipur, ZX, Grid, and FirstFeedback.",
+      "You can use our services in a variety of ways to manage your privacy—by signing in with an Empty Account, using services signed out, or running Black Hole Browser in zero-telemetry ephemeral mode.",
+    ],
+  },
+  {
+    id: "information-we-collect",
+    num: "02",
+    title: "Information buildingit Collects",
+    paragraphs: [
+      "Things You Create or Provide to Us: When you create an Empty Account, you provide personal information including your name, email address, and cryptographic credentials. We also collect content you create, upload, or receive—such as construction blueprints on Jyanipur, enterprise records on Three Pillars, or feedback on FirstFeedback.",
+      "Your Apps, Browsers & Devices: We collect information about the apps, browsers, and devices you use to access cloud-hosted services, including unique identifiers, OS version, IP address, crash reports, system activity, and referrer URLs. In Black Hole Browser, local browsing history and session state remain isolated in volatile memory.",
+      "Your Activity & Location: Depending on your settings, we collect activity such as search queries, workspace interactions, purchase activity on Grid, and approximate location (derived from IP address or device sensors when enabled).",
+    ],
+  },
+  {
+    id: "why-we-collect",
+    num: "03",
+    title: "Why buildingit Collects Data",
+    paragraphs: [
+      "Provide, Maintain & Improve Services: We use information to deliver our services, authenticate Empty Account sessions, track outages, troubleshoot bugs, and develop new capabilities.",
+      "Super-Intelligence & Personalisation: Where enabled by you or your workspace administrator, we use structured data to power domain-specific intelligence, predictive workflows, and personalized recommendations. We do not use private enterprise workspace data to train public foundation models without explicit opt-in.",
+      "Measure Performance, Communicate & Protect: We analyze aggregated usage to improve product design, send security alerts or service announcements, and detect fraud, spam, malware, and abuse.",
+    ],
+  },
+  {
+    id: "privacy-controls",
+    num: "04",
+    title: "Your Privacy Controls",
+    paragraphs: [
+      "You have choices regarding the information we collect and how it's used. Through your Empty Account, you can review and adjust activity controls, personalisation settings, and connected third-party apps.",
+      "Signed-Out & Browser Controls: Even when signed out, you can configure your browser to block cookies, clear local storage, or use Black Hole Browser for zero-telemetry execution.",
+    ],
+  },
+  {
+    id: "export-and-delete",
+    num: "05",
+    title: "Exporting, Removing & Deleting Your Information",
+    paragraphs: [
+      "You can export a copy of content in your Empty Account at any time if you want to back it up or use it with a service outside of buildingit.",
+      "To delete your information, you can delete specific content from individual apps, remove activity items, delete specific subsidiary products, or delete your entire Empty Account.",
+    ],
+  },
+  {
+    id: "sharing-information",
+    num: "06",
+    title: "Sharing Your Information",
+    paragraphs: [
+      "We do not sell your personal information to third parties. We share personal information outside of buildingit only in the following cases:",
+      "With Your Consent & Domain Administrators: We share data when you explicitly direct us to, or with your organization's domain administrator if you use an enterprise-managed account (such as Three Pillars or Jyanipur).",
+      "For External Processing & Legal Reasons: We provide information to trusted infrastructure subprocessors bound by strict confidentiality agreements, or when required by applicable law, regulation, legal process, or enforceable governmental request.",
+    ],
+  },
+  {
+    id: "keeping-secure",
+    num: "07",
+    title: "Keeping Your Information Secure",
+    paragraphs: [
+      "All buildingit products are built with strong security features that continuously protect your information. We use TLS 1.3 encryption in transit, AES-256 encryption at rest, and hardware-backed cryptographic keys for Empty Accounts.",
+      "We restrict access to personal information to buildingit employees, contractors, and agents who need that information to process it and are subject to strict contractual confidentiality obligations.",
+    ],
+  },
+  {
+    id: "retaining-information",
+    num: "08",
+    title: "Retaining Your Information",
+    paragraphs: [
+      "We retain data for different periods depending on what it is, how we use it, and how you configure your settings. Some data you can delete whenever you like; other data is deleted or anonymized automatically after a set period.",
+      "Some data is retained longer when necessary for legitimate business or legal purposes, such as security, fraud prevention, or financial record-keeping. Ephemeral sessions in Black Hole Browser are purged immediately upon exit.",
+    ],
+  },
+  {
+    id: "compliance-and-transfers",
+    num: "09",
+    title: "Compliance, Data Transfers & Updates",
+    paragraphs: [
+      "We maintain distributed servers around the world and apply the same protections described in this policy regardless of where your information is processed, complying with applicable legal frameworks and cooperating with data protection regulators.",
+      "We may update this Privacy Policy from time to time. We will not reduce your rights without your explicit consent and will provide prominent notice of significant changes. Contact privacy@buildingit.in for inquiries.",
+    ],
+  },
+  {
+    id: "key-terms",
+    num: "10",
+    title: "Key Terms & Definitions",
+    paragraphs: [
+      "Affiliates: Entities belonging to the buildingit Private Limited group. Algorithm: A process or set of rules followed by a computer in performing problem-solving operations.",
+      "Application Data Cache & Browser Web Storage: Local repositories on a device enabling faster loading and offline operation. Cookies & Pixel Tags: Small files or tags used to recognize browsers and measure interactions.",
+      "Empty Account: Unified cryptographic identity across buildingit. IP Address & Referrer URL: Network identifiers and origin URLs transmitted during web requests. Personal Information: Data that personally identifies you, such as name, email, or billing details.",
+    ],
+  },
 ];
 
 export default function Privacy() {
-  const [activeSection, setActiveSection] = useState("intro");
-
-  // Routes to main holding company site on production, local root during development
-  const mainSiteUrl =
-    typeof window !== "undefined" && window.location.hostname.includes("localhost")
-      ? "/"
-      : "https://www.buildingit.in";
-
-  const scrollTo = (id: string) => {
-    setActiveSection(id);
-    const element = document.getElementById(id);
-    if (element) {
-      const y = element.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i].id);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i].id);
-          break;
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <>
-      <style>{`
-        /* 
-          BUILDINGIT BESPOKE TYPOGRAPHY SYSTEM 
-          No external fonts. 100% native rendering for maximum precision.
-        */
-        :root {
-          --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-          --font-mono: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-        }
+    <SiteChrome>
+      <section className="border-b border-black/15 blueprint-bg-light p-8 md:p-16 lg:p-24 bg-white">
+        <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">
+          Legal Protocol · Effective December 2026
+        </p>
+        <h1 className="text-5xl sm:text-7xl font-bold tracking-display text-black mb-6">
+          Privacy Policy
+        </h1>
+        <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
+          Comprehensive data governance, zero-telemetry commitments, cryptographic security standards, and user rights across buildingit Private Limited and all 07 subsidiary platforms.
+        </p>
+      </section>
 
-        html {
-          scrollbar-gutter: stable;
-        }
+      <section className="grid grid-cols-1 lg:grid-cols-12 w-full bg-white">
+        {/* Sticky Table of Contents */}
+        <aside className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-black/15 p-8 md:p-12">
+          <div className="lg:sticky lg:top-28 space-y-4">
+            <p className="text-xs uppercase tracking-[0.2em] text-gray-400 mb-4">
+              Contents
+            </p>
+            <ul className="space-y-3 text-sm">
+              {SECTIONS.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    className="flex items-center gap-3 text-gray-600 hover:text-black transition-colors"
+                  >
+                    <span className="text-xs text-gray-400">{s.num}</span>
+                    <span>{s.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
 
-        body {
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-          text-rendering: optimizeLegibility;
-        }
-
-        .font-sans {
-          font-family: var(--font-sans) !important;
-        }
-        .font-mono {
-          font-family: var(--font-mono) !important;
-        }
-
-        /* Custom tight kerning for large display text */
-        .tracking-display {
-          letter-spacing: -0.04em;
-        }
-
-        /* Architectural Grid Background */
-        .blueprint-bg {
-          background-image: 
-            linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-          background-size: 24px 24px;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #000; border-left: 1px solid rgba(255,255,255,0.1); }
-        ::-webkit-scrollbar-thumb { background: #333; }
-        ::-webkit-scrollbar-thumb:hover { background: #666; }
-      `}</style>
-
-      <div className="min-h-screen bg-black text-[#ededed] font-sans selection:bg-white selection:text-black flex flex-col">
-        
-        {/* 
-          =================================================
-          ROW 1: LOCKED ZERO-FLUCTUATION NAVBAR (h-20)
-          =================================================
-        */}
-        <header className="grid grid-cols-1 md:grid-cols-12 border-b border-white/15 w-full sticky top-0 bg-black/90 backdrop-blur-md z-50 h-20">
-          {/* Logo Cell -> Routes back to parent holding company domain */}
-          <div className="md:col-span-3 border-b md:border-b-0 md:border-r border-white/15 px-6 md:px-8 h-full flex items-center justify-between md:justify-start">
-            <a href={mainSiteUrl}>
-              <img 
-                src="/logo.png" 
-                alt="buildingit" 
-                className="h-8 md:h-10 object-contain invert cursor-pointer" 
+        {/* Detailed Legal Sections */}
+        <div className="lg:col-span-8 divide-y divide-black/15">
+          {/* Animated Monochrome SVG Header */}
+          <div className="p-8 md:p-12 lg:p-16 flex flex-col items-center text-center bg-gray-50/50">
+            <svg
+              viewBox="0 0 260 140"
+              className="w-64 h-36 mb-6"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="130" cy="70" r="52" stroke="black" strokeOpacity="0.1" strokeWidth="1.5" strokeDasharray="4 4">
+                <animateTransform attributeName="transform" type="rotate" from="0 130 70" to="360 130 70" dur="28s" repeatCount="indefinite" />
+              </circle>
+              <path
+                d="M130 26L164 40V68C164 91 149 110 130 118C111 110 96 91 96 68V40L130 26Z"
+                fill="black"
               />
-            </a>
-            <span className="md:hidden text-xs font-mono text-gray-500 uppercase">Menu</span>
+              <path
+                d="M120 70L127 77L142 62"
+                stroke="white"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <g>
+                <circle cx="62" cy="68" r="16" fill="white" stroke="black" strokeWidth="2" />
+                <line x1="73" y1="79" x2="84" y2="90" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="3.5s" repeatCount="indefinite" />
+              </g>
+              <g>
+                <rect x="184" y="54" width="28" height="22" rx="4" fill="white" stroke="black" strokeWidth="2" />
+                <path d="M184 58L198 68L212 58" stroke="black" strokeWidth="2" strokeLinecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="0 0; 0 4; 0 0" dur="4s" repeatCount="indefinite" />
+              </g>
+            </svg>
+            <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-2">
+              buildingit Privacy Policy
+            </p>
+            <p className="text-lg sm:text-xl font-medium text-black max-w-xl">
+              When you use our services, you&apos;re trusting us with your information. We engineer zero-telemetry and cryptographic controls to keep you in control.
+            </p>
           </div>
-          
-          {/* Links Cell - Standardized order across all pages */}
-          <div className="hidden md:flex md:col-span-6 border-r border-white/15 px-8 h-full items-center gap-8 text-[11px] font-mono tracking-[0.2em] uppercase">
-            <Link href="/overview" className="text-gray-400 hover:text-white transition-colors cursor-pointer">
-              Overview
-            </Link>
-            <span className="text-white font-semibold flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-white rounded-full"></span>
-              Privacy Policy
-            </span>
-            <Link href="/terms" className="text-gray-400 hover:text-white transition-colors cursor-pointer">
-              Terms of Service
-            </Link>
-          </div>
-          
-          {/* Action / Tag Cell */}
-          <div className="hidden md:flex md:col-span-3 px-6 md:px-8 h-full items-center justify-end text-[11px] font-mono tracking-widest text-gray-400 uppercase">
-            Effective: Oct 2026
-          </div>
-        </header>
 
-        {/* 
-          =================================================
-          ROW 2: MAIN CONTENT AREA (SIDEBAR + DOC)
-          =================================================
-        */}
-        <div className="grid grid-cols-1 md:grid-cols-12 w-full flex-1">
-          
-          {/* LEFT SIDEBAR (Architectural Index) */}
-          <aside className="hidden md:block md:col-span-3 border-r border-white/15 relative">
-            <div className="sticky top-[80px] p-8 h-[calc(100vh-80px)] overflow-y-auto hide-scrollbar flex flex-col">
-              <span className="text-[10px] font-mono text-gray-500 tracking-widest uppercase mb-8 block">
-                [ Document Index ]
-              </span>
-              <ul className="flex flex-col">
-                {sections.map((sec) => (
-                  <li key={sec.id} className="border-b border-white/5 last:border-0">
-                    <button
-                      onClick={() => scrollTo(sec.id)}
-                      className={`w-full text-left py-4 text-xs font-mono tracking-widest uppercase transition-all duration-300 flex justify-between items-center ${
-                        activeSection === sec.id
-                          ? "text-white translate-x-2"
-                          : "text-gray-500 hover:text-gray-300"
-                      }`}
-                    >
-                      <span>{sec.title}</span>
-                      {activeSection === sec.id && <span>←</span>}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-
-          {/* RIGHT CONTENT */}
-          <main className="md:col-span-9 p-8 md:p-16 lg:p-24 blueprint-bg relative">
-            
-            {/* Header Section */}
-            <div className="mb-24 max-w-4xl">
-              <p className="text-gray-500 font-mono text-sm tracking-widest uppercase mb-8">
-                Legal & Compliance
-              </p>
-              <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-display leading-[0.95] text-white mb-8">
-                Engineered for trust. <br /> Built for security.
-              </h1>
-              <p className="text-xl md:text-2xl font-normal text-gray-400 leading-relaxed">
-                When you interact with the buildingit ecosystem, you entrust us with critical data. We architect our infrastructure to protect that data with absolute precision.
-              </p>
-
-              {/* Structural Privacy Checkup Box */}
-              <div className="mt-12 border border-white/15 bg-black p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 group hover:border-white/40 transition-colors cursor-pointer">
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-mono text-gray-500 tracking-widest uppercase mb-2">System Action</span>
-                  <h4 className="text-xl font-bold tracking-tight text-white group-hover:text-gray-200 transition-colors">Privacy Checkup Protocol</h4>
-                </div>
-                <button className="border-b border-white text-xs font-mono tracking-widest uppercase pb-1 group-hover:text-gray-400 group-hover:border-gray-400 transition-colors whitespace-nowrap">
-                  Initiate Checkup ↗
-                </button>
+          {SECTIONS.map((s, i) => (
+            <article key={s.id} id={s.id} className="p-8 md:p-12 lg:p-16 space-y-5">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-xs uppercase tracking-[0.2em] text-gray-400">
+                  Section {s.num}
+                </span>
+                <svg viewBox="0 0 80 32" className="w-20 h-8" fill="none">
+                  {i % 3 === 0 && (
+                    <>
+                      <circle cx="16" cy="16" r="10" stroke="black" strokeOpacity="0.2" strokeWidth="1.5" strokeDasharray="3 3">
+                        <animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="12s" repeatCount="indefinite" />
+                      </circle>
+                      <circle cx="16" cy="16" r="4" fill="black" />
+                      <line x1="30" y1="16" x2="68" y2="16" stroke="black" strokeOpacity="0.25" strokeWidth="1.5" />
+                      <circle cx="68" cy="16" r="3" fill="black">
+                        <animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" repeatCount="indefinite" />
+                      </circle>
+                    </>
+                  )}
+                  {i % 3 === 1 && (
+                    <>
+                      <rect x="10" y="10" width="16" height="14" rx="3" stroke="black" strokeWidth="1.5" />
+                      <path d="M14 10V7C14 4.8 15.8 3 18 3C20.2 3 22 4.8 22 7V10" stroke="black" strokeWidth="1.5" />
+                      <line x1="34" y1="16" x2="68" y2="16" stroke="black" strokeOpacity="0.25" strokeWidth="1.5" />
+                      <circle cx="52" cy="16" r="3" fill="black">
+                        <animateTransform attributeName="transform" type="translate" values="-8 0; 8 0; -8 0" dur="3s" repeatCount="indefinite" />
+                      </circle>
+                    </>
+                  )}
+                  {i % 3 === 2 && (
+                    <>
+                      <rect x="10" y="8" width="24" height="16" rx="8" stroke="black" strokeWidth="1.5" />
+                      <circle cx="26" cy="16" r="5" fill="black">
+                        <animate attributeName="cx" values="18;26;18" dur="3.2s" repeatCount="indefinite" />
+                      </circle>
+                      <line x1="42" y1="16" x2="68" y2="16" stroke="black" strokeOpacity="0.25" strokeWidth="1.5" />
+                    </>
+                  )}
+                </svg>
               </div>
-            </div>
-
-            {/* Document Sections */}
-            <article className="max-w-4xl space-y-24 text-gray-300 leading-relaxed text-lg font-normal">
-              
-              <section id="intro" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">01</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Introduction</h3>
-                </div>
-                <p className="mb-4">
-                  We build a unified workspace operating system and a suite of applications that help individuals and enterprises manage their digital lives. Our core ecosystem includes:
-                </p>
-                <ul className="list-none space-y-4 border-l border-white/15 pl-6 mt-6">
-                  <li><strong className="text-white font-medium">Empty:</strong> The foundational cloud-based operating system and account layer.</li>
-                  <li><strong className="text-white font-medium">Black Hole Browser:</strong> Our isolated, secure workspace browser.</li>
-                  <li><strong className="text-white font-medium">Three Pillars:</strong> All-in-one SaaS platform for enterprise operations.</li>
-                  <li><strong className="text-white font-medium">Jyanipur:</strong> Specialized platform modernizing construction site workflows.</li>
-                  <li><strong className="text-white font-medium">ZX & Grid:</strong> Next-generation networking and digital marketplace engines.</li>
-                </ul>
-              </section>
-
-              <section id="information-we-collect" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">02</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Information Collected</h3>
-                </div>
-                <p className="mb-4">We want you to understand the types of information we collect as you navigate our workspace products.</p>
-                <p>We collect information to provide better services to all our users — from basic account configurations in Empty, to secure browsing telemetry in Black Hole Browser.</p>
-              </section>
-
-              <section id="why-we-collect" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">03</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Why We Collect Data</h3>
-                </div>
-                <p>We use data to build better products. The information buildingit collects depends on how you use our workspace tools and manage your controls.</p>
-              </section>
-
-              <section id="your-controls" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">04</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Privacy Controls</h3>
-                </div>
-                <p>You have comprehensive choices regarding the information we collect and how it's used across all integrated applications.</p>
-              </section>
-
-              <section id="sharing" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">05</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Information Sharing</h3>
-                </div>
-                <p>We do not share your personal information with entities outside of the buildingit ecosystem except in strict adherence with governing laws.</p>
-              </section>
-
-              <section id="security" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">06</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Security Protocols</h3>
-                </div>
-                <p>We build robust encryption into our core OS (Empty) and browser (Black Hole) to protect your information at all times.</p>
-              </section>
-
-              <section id="exporting" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">07</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Export & Deletion</h3>
-                </div>
-                <p>You can export a complete copy of your workspace data or delete it entirely from your central buildingit Account at any time.</p>
-              </section>
-
-              <section id="retaining" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">08</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Data Retention</h3>
-                </div>
-                <p>We retain the data we collect for different periods depending on its function within the workspace ecosystem.</p>
-              </section>
-
-              <section id="compliance" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">09</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Regulatory Compliance</h3>
-                </div>
-                <p>We regularly review this Privacy Policy and ensure our infrastructure processing complies with global data protection standards.</p>
-              </section>
-
-              <section id="about" className="scroll-mt-32 pb-12">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">10</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">About Policy</h3>
-                </div>
-                <p>This Privacy Policy applies to all services offered by buildingit Private Limited.</p>
-              </section>
-
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-black">
+                {s.title}
+              </h2>
+              <div className="space-y-4 text-base text-gray-700 leading-relaxed">
+                {s.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
             </article>
-          </main>
+          ))}
         </div>
-
-        {/* 
-          =================================================
-          FOOTER GRID
-          =================================================
-        */}
-        <footer className="grid grid-cols-1 md:grid-cols-12 w-full text-[11px] font-mono tracking-widest uppercase text-gray-500 bg-black border-t border-white/15">
-          <div className="md:col-span-3 border-b md:border-b-0 md:border-r border-white/15 p-6 md:p-8 flex items-center">
-            © {new Date().getFullYear()} buildingit Private Limited.
-          </div>
-          <div className="md:col-span-6 border-b md:border-b-0 md:border-r border-white/15 p-6 md:p-8 flex items-center gap-8">
-            <a href={mainSiteUrl} className="hover:text-white transition-colors cursor-pointer">
-              Index
-            </a>
-            <Link href="/overview" className="hover:text-white transition-colors cursor-pointer">
-              Buildingit Policies
-            </Link>
-          </div>
-          <div className="md:col-span-3 p-6 md:p-8 flex items-center justify-end relative">
-            <select className="bg-transparent text-gray-400 font-mono tracking-widest uppercase border-b border-white/15 pb-1 appearance-none pr-6 focus:outline-none focus:text-white cursor-pointer transition-colors">
-              <option>English</option>
-              <option>Español</option>
-              <option>Français</option>
-            </select>
-            <div className="absolute right-8 md:right-10 top-1/2 -translate-y-1/2 pointer-events-none">
-              <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M1 1L5 5L9 1" />
-              </svg>
-            </div>
-          </div>
-        </footer>
-
-      </div>
-    </>
+      </section>
+    </SiteChrome>
   );
 }

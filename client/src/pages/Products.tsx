@@ -1,5 +1,6 @@
-import { Link } from "wouter";
-import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { SiteChrome } from "@/components/SiteChrome";
 
 interface Product {
   id: string;
@@ -7,168 +8,211 @@ interface Product {
   sector: string;
   description: string;
   status: string;
+  url?: string;
 }
 
 const PRODUCTS: Product[] = [
   {
     id: "jyanipur",
     name: "Jyanipur",
-    sector: "Media & Content Infrastructure",
-    description: "Decentralized publishing and media distribution networks engineered for autonomous content creators and syndication engines.",
-    status: "Active"
+    sector: "Construction & Media Infrastructure",
+    description:
+      "Specialized platform modernizing physical site management, decentralized publishing, and syndication engines.",
+    status: "Active",
+    url: "https://jyanipur.com",
   },
   {
     id: "threepillars",
     name: "Three Pillars",
-    sector: "Venture & Capital Architecture",
-    description: "Capital deployment and strategic equity systems designed to fuel internal skunkworks and subsidiary expansion.",
-    status: "Active"
+    sector: "Enterprise SaaS & Capital",
+    description:
+      "All-in-one software ecosystem and strategic equity architecture designed to power business operations.",
+    status: "Active",
+    url: "https://usethreepillars.com",
   },
   {
     id: "grid",
     name: "Grid",
-    sector: "Distributed Mesh Computing",
-    description: "High-density network topology and distributed node infrastructure enabling fault-tolerant micro-cloud orchestration.",
-    status: "Active"
+    sector: "Digital Commerce & Mesh",
+    description:
+      "High-frequency digital marketplace and distributed node infrastructure enabling fault-tolerant orchestration.",
+    status: "Under Development",
   },
   {
     id: "firstfeedback",
     name: "FirstFeedback",
-    sector: "Customer Intelligence & Sentiment",
-    description: "Real-time user feedback ingestion and automated sentiment routing infrastructure for high-scale digital products.",
-    status: "Active"
+    sector: "Customer Intelligence",
+    description:
+      "Real-time user feedback ingestion and automated sentiment routing infrastructure for high-scale products.",
+    status: "Under Development",
   },
   {
     id: "zx",
     name: "ZX",
-    sector: "Protocol & High-Frequency Systems",
-    description: "Ultra-low-latency transaction pipelines and algorithmic execution protocols built on lean memory frameworks.",
-    status: "Scaling"
+    sector: "Digital Networks & Protocols",
+    description:
+      "Next-generation social media and ultra-low-latency transaction pipelines built on lean memory frameworks.",
+    status: "Under Development",
   },
   {
     id: "Ethan",
     name: "Black Hole Browser",
     sector: "Privacy-Centric Web Runtime",
-    description: "Zero-telemetry, memory-isolated web engine built for untraceable browsing and ephemeral data lifecycle management.",
-    status: "Beta"
+    description:
+      "Zero-telemetry, memory-isolated web engine built for untraceable browsing and ephemeral data lifecycles.",
+    status: "Under Development",
   },
   {
     id: "empty",
     name: "Empty OS",
-    sector: "Operating Systems & Web-Native Kernels",
-    description: "An ultra-minimalist, distraction-free computing environment designed from the ground up to run natively within web primitives.",
-    status: "In Development"
-  }
+    sector: "Operating Systems & Identity",
+    description:
+      "An ultra-minimalist, cloud-native computing environment and unified cryptographic account layer.",
+    status: "Under Development",
+  },
 ];
 
 export default function Products() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
   return (
-    <div className="min-h-screen bg-white text-black font-sans flex flex-col justify-between selection:bg-black selection:text-white">
-      
-      {/* HEADER / NAVIGATION */}
-      <header className="w-full border-b border-gray-100 py-6 px-6 md:px-12 sticky top-0 bg-white/80 backdrop-blur-md z-30">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group text-sm font-medium text-gray-500 hover:text-black transition-colors">
-            <ArrowLeft className="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" />
-            <span>buildingit</span>
-          </Link>
-          <span className="text-xs font-mono uppercase tracking-widest text-gray-400">
-            Portfolio / 07 Ventures
-          </span>
-        </div>
-      </header>
+    <SiteChrome>
+      {/* TITLE SECTION */}
+      <section className="border-b border-black/15 blueprint-bg-light px-6 md:px-12 py-16 md:py-24 bg-white">
+        <p className="text-xs uppercase font-mono tracking-[0.2em] text-gray-500 mb-4">
+          Apps Grid View / 07 Ventures
+        </p>
+        <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-display text-black max-w-4xl mb-6 leading-[0.95]">
+          buildingit Apps
+        </h1>
+        <p className="text-base sm:text-lg text-gray-600 font-normal max-w-2xl leading-relaxed">
+          Domain-specific applications unified under our super-intelligence architecture.
+        </p>
+      </section>
 
-      {/* MAIN CONTENT */}
-      <main className="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-28 w-full flex-1">
-        
-        {/* TITLE SECTION */}
-        <section className="mb-20">
-          <p className="text-xs uppercase font-mono tracking-widest text-gray-400 mb-4">
-            Holding Company Portfolio
-          </p>
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-black max-w-4xl mb-6 leading-tight">
-            buildingit Products
-          </h1>
-          <p className="text-base sm:text-lg text-gray-500 font-normal max-w-2xl leading-relaxed">
-            Independent technology companies, platforms, and distributed systems architected and scaled under the buildingit umbrella.
-          </p>
-        </section>
-
-        {/* PRODUCTS DIRECTORY */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {PRODUCTS.map((product) => (
-            <div 
+      {/* APPS GRID VIEW */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full bg-white">
+        {PRODUCTS.map((product, index) => {
+          const isHovered = hoveredId === product.id;
+          const isRightCol = (index + 1) % 3 === 0;
+          return (
+            <div
               key={product.id}
-              className="group border border-gray-200 hover:border-black rounded-2xl p-8 sm:p-10 transition-all duration-300 bg-white hover:bg-[#fafafa] flex flex-col justify-between relative"
+              onMouseEnter={() => setHoveredId(product.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => {
+                if (product.url) {
+                  window.open(product.url, "_blank", "noopener,noreferrer");
+                } else {
+                  setHoveredId(isHovered ? null : product.id);
+                }
+              }}
+              className={`group relative border-b border-black/15 ${
+                !isRightCol ? "lg:border-r" : ""
+              } ${
+                index % 2 === 0 ? "sm:border-r lg:border-r-0" : ""
+              } p-8 sm:p-10 transition-colors duration-500 flex flex-col justify-between overflow-hidden cursor-pointer min-h-[380px] bg-white`}
             >
-              <div>
+              {/* Black Reveal Curtain */}
+              <div
+                className={`absolute inset-0 bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-bottom ${
+                  isHovered ? "scale-y-100" : "scale-y-0"
+                }`}
+              />
+
+              <div className="relative z-10">
                 <div className="flex items-start justify-between mb-8">
-                  {/* SQUIRCLE LOGO CONTAINER */}
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 relative flex items-center justify-center rounded-xl bg-white border border-gray-100 shadow-sm p-3 overflow-hidden">
-                    <img 
-                      src={`/${product.id}_black.png`} 
-                      alt={product.name} 
-                      className="w-full h-full object-contain" 
-                    />
+                  {/* GIANT 512x512 SYMMETRICAL MONOCHROME LOGO */}
+                  <div className="aspect-square w-full max-w-[512px] relative flex items-center justify-center overflow-hidden">
+                    <div
+                      className={`relative flex items-center justify-center ${
+                        product.id === "jyanipur"
+                          ? `w-[78%] h-[78%] rounded-[44px] border p-6 transition-colors duration-300 ${
+                              isHovered ? "border-white/20" : "border-black/15"
+                            }`
+                          : "w-full h-full"
+                      }`}
+                    >
+                      <img
+                        src={product.id === "jyanipur" ? "/logojyanipur.png" : `/${product.id}_black.png`}
+                        alt={product.name}
+                        className={`w-full h-full object-contain transition-all duration-500 ${
+                          isHovered ? "opacity-0 scale-95" : "opacity-100 scale-100"
+                        }`}
+                      />
+                      <img
+                        src={product.id === "jyanipur" ? "/logojyanipur.png" : `/${product.id}_white.png`}
+                        alt={product.name}
+                        className={`w-full h-full object-contain absolute inset-0 m-auto transition-all duration-500 ${
+                          product.id === "jyanipur" ? "invert p-6 " : ""
+                        }${
+                          isHovered ? "opacity-100 scale-105" : "opacity-0 scale-95"
+                        }`}
+                      />
+                    </div>
                   </div>
-                  
+
                   {/* STATUS & ARROW */}
-                  <div className="flex items-center gap-3">
-                    <span className="text-[11px] font-mono uppercase px-2.5 py-1 rounded-full bg-gray-100 text-gray-600">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 border transition-colors duration-300 ${
+                        isHovered
+                          ? "border-white/20 text-white bg-white/10"
+                          : "border-black/15 text-gray-600 bg-gray-50"
+                      }`}
+                    >
                       {product.status}
                     </span>
-                    <div className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:text-black group-hover:border-black transition-colors">
+                    <div
+                      className={`w-8 h-8 border flex items-center justify-center transition-colors duration-300 ${
+                        isHovered
+                          ? "border-white text-white"
+                          : "border-black/15 text-gray-500"
+                      }`}
+                    >
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>
                 </div>
 
                 {/* PRODUCT INFO */}
-                <span className="text-xs font-mono uppercase tracking-wider text-gray-400 block mb-2">
+                <span className="text-[11px] font-mono uppercase tracking-[0.2em] block mb-2 text-gray-500">
                   {product.sector}
                 </span>
-                <h2 className="text-2xl font-bold text-black mb-3">
+                <h2
+                  className={`text-3xl font-bold tracking-tight mb-3 transition-colors duration-300 ${
+                    isHovered ? "text-white" : "text-black"
+                  }`}
+                >
                   {product.name}
                 </h2>
-                <p className="text-sm text-gray-600 leading-relaxed">
+                <p
+                  className={`text-sm leading-relaxed transition-colors duration-300 ${
+                    isHovered ? "text-gray-300" : "text-gray-600"
+                  }`}
+                >
                   {product.description}
                 </p>
               </div>
 
-              <div className="pt-8 mt-6 border-t border-gray-100/80 flex items-center justify-between text-xs font-mono text-gray-400">
+              <div
+                className={`relative z-10 pt-6 mt-6 border-t flex items-center justify-between text-[11px] font-mono uppercase tracking-widest transition-colors duration-300 ${
+                  isHovered
+                    ? "border-white/15 text-gray-400"
+                    : "border-black/10 text-gray-500"
+                }`}
+              >
                 <span>Subsidiary Entity</span>
-                <span>buildingit.in</span>
+                <span>
+                  {product.url
+                    ? product.url.replace("https://", "")
+                    : "Under Development"}
+                </span>
               </div>
             </div>
-          ))}
-        </section>
-      </main>
-
-      {/* FOOTER */}
-      <footer className="bg-[#f8f9fa] border-t border-gray-100 py-10 px-6 md:px-12 text-[#5f6368]">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <Link href="/">
-              <img src="/logo.png" alt="buildingit" className="h-9 w-auto object-contain cursor-pointer" />
-            </Link>
-            <span className="text-xs text-gray-400 font-normal">
-              © 2026 buildingit Inc.
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14px] font-medium">
-            <Link href="/products" className="text-black transition-colors font-semibold">
-              buildingit Products
-            </Link>
-            <Link href="/privacy" className="hover:text-black transition-colors">
-              buildingit Privacy
-            </Link>
-            <Link href="/terms" className="hover:text-black transition-colors">
-              buildingit Terms
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </div>
+          );
+        })}
+      </section>
+    </SiteChrome>
   );
 }

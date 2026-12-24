@@ -1,300 +1,233 @@
-import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { SiteChrome } from "@/components/SiteChrome";
 
-const sections = [
-  { id: "intro", title: "Introduction" },
-  { id: "relationship", title: "Your Relationship" },
-  { id: "using", title: "Using Services" },
-  { id: "content", title: "Content Rights" },
-  { id: "software", title: "Software License" },
-  { id: "problems", title: "Dispute Resolution" },
-  { id: "about", title: "About Terms" },
+const SECTIONS = [
+  {
+    id: "whats-covered",
+    num: "01",
+    title: "What's Covered in These Terms",
+    paragraphs: [
+      "We know it's tempting to skip these Terms of Service, but it's important to establish what you can expect from us as you use buildingit services, and what we expect from you.",
+      "These Terms of Service reflect the way buildingit Private Limited's business works, the laws that apply to our company, and our commitment to building unified super-intelligence across every business domain. They define your relationship with us as you interact with Empty OS, Black Hole Browser, Three Pillars, Jyanipur, ZX, Grid, and FirstFeedback.",
+      "Understanding these terms is important because, by accessing or using our services, you're agreeing to these terms. Besides these terms, we also publish a Privacy Policy. Although it's not part of these terms, we encourage you to read it to better understand how you can update, manage, export, and delete your information.",
+    ],
+  },
+  {
+    id: "service-provider-and-age",
+    num: "02",
+    title: "Service Provider & Age Requirements",
+    paragraphs: [
+      "Service Provider: buildingit services are provided by, and you're contracting with, buildingit Private Limited, organized and operating under applicable corporate and technology laws.",
+      "Age Requirements: If you're under the age required to manage your own Empty Account, you must have your parent or legal guardian's permission to use an Empty Account. Please have your parent or legal guardian read these terms with you.",
+      "If you're a parent or legal guardian, and you allow your child to use the services, then these terms apply to you and you're responsible for your child's activity on the services.",
+    ],
+  },
+  {
+    id: "what-you-can-expect",
+    num: "03",
+    title: "What You Can Expect From Us",
+    paragraphs: [
+      "Provide a Broad Range of Useful Services: We provide apps and operating systems (Empty OS, Black Hole Browser), enterprise & construction platforms (Three Pillars, Jyanipur), digital networks & commerce (ZX, Grid), and customer intelligence (FirstFeedback). Our services are designed to work together seamlessly.",
+      "Develop, Improve, and Update Services: We are constantly developing new technologies, including super-intelligence and machine learning capabilities, to improve our services. We may add or remove features, adjust limits, or release automatic software updates.",
+      "If we make material changes that negatively impact your use of our services or if we stop offering a service, we will provide you with reasonable advance notice (except in urgent security or legal situations) and an opportunity to export your content.",
+    ],
+  },
+  {
+    id: "what-we-expect",
+    num: "04",
+    title: "What We Expect From You",
+    paragraphs: [
+      "Follow These Terms & Respect Others: Your permission to use our services continues as long as you comply with these terms and any service-specific additional terms. You must comply with applicable laws (including export control, sanctions, and anti-money laundering laws) and respect the privacy and intellectual property rights of others.",
+      "Do Not Abuse Our Services: You must not introduce malware, spam, hack, bypass protective measures, jailbreak or prompt-inject AI systems outside authorized bug-testing programs, create fake accounts, or reverse-engineer our proprietary models and software to extract trade secrets.",
+      "Permission to Use Your Content (Licence): Your content remains yours. You grant buildingit a worldwide, non-exclusive, royalty-free licence to host, reproduce, distribute, communicate, and use your content solely for operating, improving, and securing the services you use. This licence lasts for as long as your content is protected by intellectual property rights.",
+    ],
+  },
+  {
+    id: "using-services",
+    num: "05",
+    title: "Using buildingit Services",
+    paragraphs: [
+      "Your Empty Account: You are responsible for what you do with your Empty Account, including taking reasonable steps to keep your credentials and cryptographic keys secure.",
+      "Using Services on Behalf of an Organisation: To use our services (such as Three Pillars or Jyanipur) on behalf of a business or organization, an authorized representative must agree to these terms. Your organization's administrator may assign an account and manage access or rules.",
+      "Service-Related Communications & Network Costs: We may send service announcements and administrative notices. Our services may use mobile, Wi-Fi, or other network connections, and you are responsible for any carrier or data charges.",
+    ],
+  },
+  {
+    id: "content-in-services",
+    num: "06",
+    title: "Content in buildingit Services",
+    paragraphs: [
+      "Your Content: Some services allow you to generate original content. buildingit will not claim ownership over that content. If you believe someone is infringing your intellectual property rights, you may send us notice at legal@buildingit.in.",
+      "buildingit Content: Our services include content, visual illustrations, and monochrome brand marks belonging to buildingit. You may not remove, obscure, or alter any of our branding, logos, or legal notices.",
+      "Other Content: Some services give you access to content belonging to other people or organizations. You may not use that content without their permission or as allowed by law.",
+    ],
+  },
+  {
+    id: "software-licence",
+    num: "07",
+    title: "Software in buildingit Services",
+    paragraphs: [
+      "Some of our services include downloadable or preloaded software (such as Black Hole Browser or Empty OS components). We give you a worldwide, non-exclusive, royalty-free, personal, and non-assignable licence to use that software as part of the services.",
+      "Some of our services include software offered under open-source licence terms that we make available to you. You may not copy, modify, distribute, sell, or lease any proprietary part of our services or software.",
+    ],
+  },
+  {
+    id: "problems-and-disagreements",
+    num: "08",
+    title: "Warranty, Disclaimers & Liabilities",
+    paragraphs: [
+      "Warranty & Disclaimers: We provide our services using reasonable skill and care. Other than the express commitments in these terms or service-specific terms, we do not make specific promises about reliability, availability, or suitability for medical, legal, financial, or structural engineering advice.",
+      "Liabilities (All Users): These terms do not limit liability for fraud, fraudulent misrepresentation, death or personal injury caused by negligence, gross negligence, or willful misconduct.",
+      "Liabilities (Business Users & Organisations): Business users and organizations agree to indemnify buildingit for third-party legal proceedings arising from unlawful use or breach of these terms. buildingit is not responsible for loss of profits, revenues, business opportunities, goodwill, or indirect/consequential loss. Total liability is limited to the greater of US$500 or 125% of the fees paid in the 12 months before the breach.",
+    ],
+  },
+  {
+    id: "taking-action-and-disputes",
+    num: "09",
+    title: "Taking Action, Termination & Governing Law",
+    paragraphs: [
+      "Removing Content & Suspending Access: If we reasonably believe your content breaches these terms, violates law, or could harm users or buildingit, we reserve the right to take down content or suspend/terminate your Empty Account, with advance notice where reasonably possible.",
+      "Settling Disputes & Governing Law: These terms and all disputes arising out of or relating to them are governed by applicable laws without regard to conflict-of-law rules. For legal notices, contact legal@buildingit.in.",
+    ],
+  },
+  {
+    id: "about-these-terms",
+    num: "10",
+    title: "About These Terms",
+    paragraphs: [
+      "By law, you have certain rights that cannot be limited by a contract like these terms of service. These terms are in no way intended to restrict those rights.",
+      "If these terms conflict with service-specific additional terms, the additional terms will govern for that service. If a particular term is not valid or enforceable, this will not affect any other terms.",
+      "We may update these terms to reflect changes in our services, legal requirements, or to prevent abuse. If you do not agree to updated terms, you should remove your content and stop using the services.",
+    ],
+  },
+  {
+    id: "definitions",
+    num: "11",
+    title: "Definitions",
+    paragraphs: [
+      "Affiliate: An entity that belongs to the buildingit group of companies. Business User: An individual or entity who is not a consumer. Consumer: An individual who uses buildingit services for personal, non-commercial purposes.",
+      "Copyright & IP Rights: Legal rights over original works, inventions, designs, and trademarks. Disclaimer: A statement that limits someone's legal responsibilities. Indemnity: A contractual obligation to compensate losses from legal proceedings.",
+      "Liability: Losses from any type of legal claim (contract, tort, or otherwise). Organisation: A legal entity such as a corporation, non-profit, or school. Services: Empty OS, Black Hole Browser, Three Pillars, Jyanipur, ZX, Grid, FirstFeedback, and related platforms.",
+    ],
+  },
 ];
 
 export default function Terms() {
-  const [activeSection, setActiveSection] = useState("intro");
-
-  // Routes to main holding company site on production, local root during development
-  const mainSiteUrl =
-    typeof window !== "undefined" && window.location.hostname.includes("localhost")
-      ? "/"
-      : "https://www.buildingit.in";
-
-  const scrollTo = (id: string) => {
-    setActiveSection(id);
-    const element = document.getElementById(id);
-    if (element) {
-      const y = element.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i].id);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i].id);
-          break;
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <>
-      <style>{`
-        /* 
-          BUILDINGIT BESPOKE TYPOGRAPHY SYSTEM 
-          No external fonts. 100% native rendering for maximum precision.
-        */
-        :root {
-          --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-          --font-mono: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-        }
+    <SiteChrome>
+      <section className="border-b border-black/15 blueprint-bg-light p-8 md:p-16 lg:p-24 bg-white">
+        <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">
+          Governance · Effective December 2026
+        </p>
+        <h1 className="text-5xl sm:text-7xl font-bold tracking-display text-black mb-6">
+          Terms of Service
+        </h1>
+        <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
+          Operational framework, licensing parameters, intellectual property rights, and liability standards governing buildingit Private Limited and all 07 subsidiary platforms.
+        </p>
+      </section>
 
-        html {
-          scrollbar-gutter: stable;
-        }
-
-        body {
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-          text-rendering: optimizeLegibility;
-        }
-
-        .font-sans {
-          font-family: var(--font-sans) !important;
-        }
-        .font-mono {
-          font-family: var(--font-mono) !important;
-        }
-
-        /* Custom tight kerning for large display text */
-        .tracking-display {
-          letter-spacing: -0.04em;
-        }
-
-        /* Architectural Grid Background */
-        .blueprint-bg {
-          background-image: 
-            linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-          background-size: 24px 24px;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #000; border-left: 1px solid rgba(255,255,255,0.1); }
-        ::-webkit-scrollbar-thumb { background: #333; }
-        ::-webkit-scrollbar-thumb:hover { background: #666; }
-      `}</style>
-
-      <div className="min-h-screen bg-black text-[#ededed] font-sans selection:bg-white selection:text-black flex flex-col">
-        
-        {/* 
-          =================================================
-          ROW 1: LOCKED ZERO-FLUCTUATION NAVBAR (h-20)
-          =================================================
-        */}
-        <header className="grid grid-cols-1 md:grid-cols-12 border-b border-white/15 w-full sticky top-0 bg-black/90 backdrop-blur-md z-50 h-20">
-          {/* Logo Cell -> Routes back to parent holding company domain */}
-          <div className="md:col-span-3 border-b md:border-b-0 md:border-r border-white/15 px-6 md:px-8 h-full flex items-center justify-between md:justify-start">
-            <a href={mainSiteUrl}>
-              <img 
-                src="/logo.png" 
-                alt="buildingit" 
-                className="h-8 md:h-10 object-contain invert cursor-pointer" 
-              />
-            </a>
-            <span className="md:hidden text-xs font-mono text-gray-500 uppercase">Menu</span>
+      <section className="grid grid-cols-1 lg:grid-cols-12 w-full bg-white">
+        {/* Sticky Table of Contents */}
+        <aside className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-black/15 p-8 md:p-12">
+          <div className="lg:sticky lg:top-28 space-y-4">
+            <p className="text-xs uppercase tracking-[0.2em] text-gray-400 mb-4">
+              Contents
+            </p>
+            <ul className="space-y-3 text-sm">
+              {SECTIONS.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    className="flex items-center gap-3 text-gray-600 hover:text-black transition-colors"
+                  >
+                    <span className="text-xs text-gray-400">{s.num}</span>
+                    <span>{s.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          
-          {/* Links Cell - Standardized order across all pages */}
-          <div className="hidden md:flex md:col-span-6 border-r border-white/15 px-8 h-full items-center gap-8 text-[11px] font-mono tracking-[0.2em] uppercase">
-            <Link href="/overview" className="text-gray-400 hover:text-white transition-colors cursor-pointer">
-              Overview
-            </Link>
-            <Link href="/privacy" className="text-gray-400 hover:text-white transition-colors cursor-pointer">
-              Privacy Policy
-            </Link>
-            <span className="text-white font-semibold flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-white rounded-full"></span>
-              Terms of Service
-            </span>
+        </aside>
+
+        {/* Detailed Legal Sections */}
+        <div className="lg:col-span-8 divide-y divide-black/15">
+          {/* Animated Monochrome SVG Header */}
+          <div className="p-8 md:p-12 lg:p-16 flex flex-col items-center text-center bg-gray-50/50">
+            <svg
+              viewBox="0 0 260 140"
+              className="w-64 h-36 mb-6"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect x="102" y="24" width="56" height="84" rx="8" fill="white" stroke="black" strokeWidth="2" />
+              <line x1="114" y1="44" x2="146" y2="44" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
+              <line x1="114" y1="58" x2="146" y2="58" stroke="black" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" />
+              <line x1="114" y1="70" x2="138" y2="70" stroke="black" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="130" cy="90" r="9" fill="black" />
+              <g>
+                <line x1="176" y1="52" x2="212" y2="52" stroke="black" strokeWidth="2" strokeLinecap="round" />
+                <line x1="194" y1="44" x2="194" y2="104" stroke="black" strokeWidth="2" strokeLinecap="round" />
+                <line x1="182" y1="104" x2="206" y2="104" stroke="black" strokeWidth="2" strokeLinecap="round" />
+                <path d="M176 52L168 74H184L176 52Z" fill="black" />
+                <path d="M212 52L204 74H220L212 52Z" fill="black" />
+                <animateTransform attributeName="transform" type="rotate" values="-3 194 52; 3 194 52; -3 194 52" dur="4.5s" repeatCount="indefinite" />
+              </g>
+              <g>
+                <circle cx="66" cy="64" r="16" fill="white" stroke="black" strokeWidth="2" />
+                <line x1="77" y1="75" x2="88" y2="86" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="3.5s" repeatCount="indefinite" />
+              </g>
+            </svg>
+            <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-2">
+              buildingit Terms of Service
+            </p>
+            <p className="text-lg sm:text-xl font-medium text-black max-w-xl">
+              Clear operational rules, cryptographic ownership, and enterprise standards across every buildingit platform.
+            </p>
           </div>
-          
-          {/* Action / Tag Cell */}
-          <div className="hidden md:flex md:col-span-3 px-6 md:px-8 h-full items-center justify-end text-[11px] font-mono tracking-widest text-gray-400 uppercase">
-            Effective: Oct 2026
-          </div>
-        </header>
 
-        {/* 
-          =================================================
-          ROW 2: MAIN CONTENT AREA (SIDEBAR + DOC)
-          =================================================
-        */}
-        <div className="grid grid-cols-1 md:grid-cols-12 w-full flex-1">
-          
-          {/* LEFT SIDEBAR (Architectural Index) */}
-          <aside className="hidden md:block md:col-span-3 border-r border-white/15 relative">
-            <div className="sticky top-[80px] p-8 h-[calc(100vh-80px)] overflow-y-auto hide-scrollbar flex flex-col">
-              <span className="text-[10px] font-mono text-gray-500 tracking-widest uppercase mb-8 block">
-                [ Document Index ]
-              </span>
-              <ul className="flex flex-col">
-                {sections.map((sec) => (
-                  <li key={sec.id} className="border-b border-white/5 last:border-0">
-                    <button
-                      onClick={() => scrollTo(sec.id)}
-                      className={`w-full text-left py-4 text-xs font-mono tracking-widest uppercase transition-all duration-300 flex justify-between items-center ${
-                        activeSection === sec.id
-                          ? "text-white translate-x-2"
-                          : "text-gray-500 hover:text-gray-300"
-                      }`}
-                    >
-                      <span>{sec.title}</span>
-                      {activeSection === sec.id && <span>←</span>}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-
-          {/* RIGHT CONTENT (The Manifesto-style Document) */}
-          <main className="md:col-span-9 p-8 md:p-16 lg:p-24 blueprint-bg relative">
-            
-            {/* Header Section */}
-            <div className="mb-24 max-w-4xl">
-              <p className="text-gray-500 font-mono text-sm tracking-widest uppercase mb-8">
-                Legal & Compliance
-              </p>
-              <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-display leading-[0.95] text-white mb-8">
-                Operational Boundaries. <br /> System Protocols.
-              </h1>
-              <p className="text-xl md:text-2xl font-normal text-gray-400 leading-relaxed">
-                We know it’s tempting to skip these Terms of Service, but it’s important to establish what you can expect from us as you use the buildingit ecosystem, and what we expect from you.
-              </p>
-
-              {/* Structural Document Action Box */}
-              <div className="mt-12 border border-white/15 bg-black p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 group hover:border-white/40 transition-colors cursor-pointer">
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-mono text-gray-500 tracking-widest uppercase mb-2">System Document</span>
-                  <h4 className="text-xl font-bold tracking-tight text-white group-hover:text-gray-200 transition-colors">Legal Master PDF</h4>
-                  <p className="text-sm text-gray-500 mt-1">Country version: India</p>
-                </div>
-                <button className="border-b border-white text-xs font-mono tracking-widest uppercase pb-1 group-hover:text-gray-400 group-hover:border-gray-400 transition-colors whitespace-nowrap">
-                  Initiate Download ↗
-                </button>
+          {SECTIONS.map((s, i) => (
+            <article key={s.id} id={s.id} className="p-8 md:p-12 lg:p-16 space-y-5">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-xs uppercase tracking-[0.2em] text-gray-400">
+                  Section {s.num}
+                </span>
+                <svg viewBox="0 0 80 32" className="w-20 h-8" fill="none">
+                  {i % 2 === 0 ? (
+                    <>
+                      <rect x="8" y="6" width="16" height="20" rx="2" stroke="black" strokeWidth="1.5" />
+                      <line x1="12" y1="12" x2="20" y2="12" stroke="black" strokeWidth="1.5" />
+                      <line x1="12" y1="17" x2="18" y2="17" stroke="black" strokeOpacity="0.4" strokeWidth="1.5" />
+                      <circle cx="52" cy="16" r="8" stroke="black" strokeOpacity="0.2" strokeWidth="1.5" strokeDasharray="3 3">
+                        <animateTransform attributeName="transform" type="rotate" from="0 52 16" to="360 52 16" dur="10s" repeatCount="indefinite" />
+                      </circle>
+                      <circle cx="52" cy="16" r="3" fill="black" />
+                    </>
+                  ) : (
+                    <>
+                      <circle cx="16" cy="16" r="4" fill="black" />
+                      <circle cx="40" cy="16" r="4" fill="black">
+                        <animate attributeName="r" values="3;5;3" dur="2.5s" repeatCount="indefinite" />
+                      </circle>
+                      <circle cx="64" cy="16" r="4" fill="black" />
+                      <line x1="20" y1="16" x2="36" y2="16" stroke="black" strokeOpacity="0.3" strokeWidth="1.5" />
+                      <line x1="44" y1="16" x2="60" y2="16" stroke="black" strokeOpacity="0.3" strokeWidth="1.5" />
+                    </>
+                  )}
+                </svg>
               </div>
-            </div>
-
-            {/* Document Sections */}
-            <article className="max-w-4xl space-y-24 text-gray-300 leading-relaxed text-lg font-normal">
-              
-              <section id="intro" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">01</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Introduction</h3>
-                </div>
-                <p className="mb-4">
-                  These Terms of Service reflect the way buildingit’s workspace operates, the laws that apply to our company, and certain principles we hold true.
-                </p>
-              </section>
-
-              <section id="relationship" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">02</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Your relationship with buildingit</h3>
-                </div>
-                <p>
-                  These terms help define the relationship between you and buildingit Private Limited. Broadly speaking, we give you permission to use our operating system and applications if you agree to follow these terms.
-                </p>
-              </section>
-
-              <section id="using" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">03</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Using buildingit services</h3>
-                </div>
-                <p>We provide a broad range of workspace services that are subject to these terms.</p>
-              </section>
-
-              <section id="content" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">04</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Content in buildingit services</h3>
-                </div>
-                <p>Some of our services allow you to manage and submit content. You retain intellectual property rights to your content within your Empty account workspace.</p>
-              </section>
-
-              <section id="software" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">05</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">Software in buildingit services</h3>
-                </div>
-                <p>Our ecosystem includes client software like Black Hole Browser. We grant you a personal, non-exclusive license to use this software solely for accessing our services.</p>
-              </section>
-
-              <section id="problems" className="scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">06</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">In case of problems</h3>
-                </div>
-                <p>Both the law and these terms give you the right to (1) a certain quality of secure service, and (2) ways to fix problems if things go wrong.</p>
-              </section>
-
-              <section id="about" className="scroll-mt-32 pb-12">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-xs font-mono text-gray-500 border border-white/15 px-2.5 py-1">07</span>
-                  <h3 className="text-3xl md:text-4xl font-bold tracking-display text-white">About these terms</h3>
-                </div>
-                <p>By law, you have certain rights that can’t be limited by a contract like these terms of service.</p>
-              </section>
-
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-black">
+                {s.title}
+              </h2>
+              <div className="space-y-4 text-base text-gray-700 leading-relaxed">
+                {s.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
             </article>
-          </main>
+          ))}
         </div>
-
-        {/* 
-          =================================================
-          FOOTER GRID
-          =================================================
-        */}
-        <footer className="grid grid-cols-1 md:grid-cols-12 w-full text-[11px] font-mono tracking-widest uppercase text-gray-500 bg-black border-t border-white/15">
-          <div className="md:col-span-3 border-b md:border-b-0 md:border-r border-white/15 p-6 md:p-8 flex items-center">
-            © {new Date().getFullYear()} buildingit Private Limited.
-          </div>
-          <div className="md:col-span-6 border-b md:border-b-0 md:border-r border-white/15 p-6 md:p-8 flex items-center gap-8">
-            <a href={mainSiteUrl} className="hover:text-white transition-colors cursor-pointer">
-              Index
-            </a>
-            <Link href="/overview" className="hover:text-white transition-colors cursor-pointer">
-              Buildingit Policies
-            </Link>
-          </div>
-          <div className="md:col-span-3 p-6 md:p-8 flex items-center justify-end relative">
-            <select className="bg-transparent text-gray-400 font-mono tracking-widest uppercase border-b border-white/15 pb-1 appearance-none pr-6 focus:outline-none focus:text-white cursor-pointer transition-colors">
-              <option>English</option>
-              <option>Español</option>
-              <option>Français</option>
-            </select>
-            <div className="absolute right-8 md:right-10 top-1/2 -translate-y-1/2 pointer-events-none">
-              <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M1 1L5 5L9 1" />
-              </svg>
-            </div>
-          </div>
-        </footer>
-
-      </div>
-    </>
+      </section>
+    </SiteChrome>
   );
 }
