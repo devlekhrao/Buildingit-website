@@ -211,11 +211,11 @@ export function SiteChrome({ children }: SiteChromeProps) {
                   Legal
                 </p>
                 <ul className="space-y-2.5 text-gray-300">
-                  <li><Link href="/policies" className="hover:text-white transition-colors">All Policies</Link></li>
-                  <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-                  <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
-                  <li><Link href="/policies/billing" className="hover:text-white transition-colors">Subscriptions &amp; Tax</Link></li>
-                  <li><Link href="/policies/safety" className="hover:text-white transition-colors">Data &amp; Safety</Link></li>
+                  <li><a href="https://policies.buildingit.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">All Policies</a></li>
+                  <li><a href="https://policies.buildingit.in/privacy" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Privacy Policy</a></li>
+                  <li><a href="https://policies.buildingit.in/terms" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Terms of Service</a></li>
+                  <li><a href="https://policies.buildingit.in/billing" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Subscriptions &amp; Tax</a></li>
+                  <li><a href="https://policies.buildingit.in/safety" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Data &amp; Safety</a></li>
                 </ul>
               </div>
             </div>
