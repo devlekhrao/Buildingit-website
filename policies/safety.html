@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Data &amp; Product Safety — buildingit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }</style>
+</head>
+<body class="bg-white text-black min-h-screen flex flex-col">
+  <header class="border-b border-black/15 px-6 md:px-12 h-20 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-50">
+    <a href="/" class="text-lg font-bold tracking-tight">buildingit <span class="font-normal text-gray-500">Policies</span></a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
+      <a href="/" class="hover:text-black">Overview</a>
+      <a href="/privacy" class="hover:text-black">Privacy</a>
+      <a href="/terms" class="hover:text-black">Terms</a>
+      <a href="/billing" class="hover:text-black">Billing &amp; Tax</a>
+      <a href="/safety" class="text-black font-semibold">Data &amp; Safety</a>
+    </nav>
+    <a href="https://www.buildingit.in" class="text-xs uppercase tracking-widest border border-black/25 px-4 py-2 hover:bg-black hover:text-white transition-colors">buildingit.in →</a>
+  </header>
+
+  <main class="flex-1 max-w-4xl mx-auto px-6 md:px-12 py-16 space-y-12">
+    <div>
+      <p class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">Security &amp; Shared Responsibility</p>
+      <h1 class="text-5xl font-bold tracking-tight mb-4">Customer Data &amp; Product Safety</h1>
+      <p class="text-gray-600 text-lg">How we engineer safe systems and how users should operate their accounts and workspaces safely.</p>
+    </div>
+
+    <div class="space-y-10 divide-y divide-black/15">
+      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">01. Customer Data Governance</h2><p class="text-gray-700 leading-relaxed">Organizations retain 100% ownership of their data. Tenant workspaces are isolated cryptographically and never used to train public foundation models without explicit opt-in.</p></section>
+      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">02. How We Make Products Safe</h2><p class="text-gray-700 leading-relaxed">TLS 1.3+ transport encryption, AES-256 storage encryption, Black Hole Browser volatile-memory isolation, least-privilege RBAC, and continuous threat defense.</p></section>
+      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">03. How Users Stay Safe</h2><p class="text-gray-700 leading-relaxed">Use strong passkeys/MFA on your Empty Account, independently verify AI-generated outputs for critical engineering or financial decisions, and report vulnerabilities to security@buildingit.in.</p></section>
+    </div>
+  </main>
+
+  <footer class="bg-black text-white px-6 md:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+    <span>© 2026 buildingit Private Limited. All rights reserved.</span>
+    <span>policies.buildingit.in</span>
+  </footer>
+</body>
+</html>

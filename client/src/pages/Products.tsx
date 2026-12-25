@@ -31,6 +31,15 @@ const PRODUCTS: Product[] = [
     url: "https://usethreepillars.com",
   },
   {
+    id: "givemetea",
+    name: "givemetea*",
+    sector: "Consumer & Digital Experience",
+    description:
+      "A curated digital platform and consumer experience engineered under the buildingit ecosystem.",
+    status: "Active",
+    url: "https://givemetea.in",
+  },
+  {
     id: "grid",
     name: "Grid",
     sector: "Digital Commerce & Mesh",
@@ -126,7 +135,7 @@ export default function Products() {
                   <div className="aspect-square w-full max-w-[512px] relative flex items-center justify-center overflow-hidden">
                     <div
                       className={`relative flex items-center justify-center ${
-                        product.id === "jyanipur"
+                        product.id === "jyanipur" || product.id === "givemetea"
                           ? `w-[78%] h-[78%] rounded-[44px] border p-6 transition-colors duration-300 ${
                               isHovered ? "border-white/20" : "border-black/15"
                             }`
@@ -134,17 +143,31 @@ export default function Products() {
                       }`}
                     >
                       <img
-                        src={product.id === "jyanipur" ? "/logojyanipur.png" : `/${product.id}_black.png`}
+                        src={
+                          product.id === "jyanipur"
+                            ? "/logojyanipur.png"
+                            : product.id === "givemetea"
+                            ? "/givemetea.svg"
+                            : `/${product.id}_black.png`
+                        }
                         alt={product.name}
                         className={`w-full h-full object-contain transition-all duration-500 ${
                           isHovered ? "opacity-0 scale-95" : "opacity-100 scale-100"
                         }`}
                       />
                       <img
-                        src={product.id === "jyanipur" ? "/logojyanipur.png" : `/${product.id}_white.png`}
+                        src={
+                          product.id === "jyanipur"
+                            ? "/logojyanipur.png"
+                            : product.id === "givemetea"
+                            ? "/givemetea.svg"
+                            : `/${product.id}_white.png`
+                        }
                         alt={product.name}
                         className={`w-full h-full object-contain absolute inset-0 m-auto transition-all duration-500 ${
-                          product.id === "jyanipur" ? "invert p-6 " : ""
+                          product.id === "jyanipur" || product.id === "givemetea"
+                            ? "invert p-6 "
+                            : ""
                         }${
                           isHovered ? "opacity-100 scale-105" : "opacity-0 scale-95"
                         }`}

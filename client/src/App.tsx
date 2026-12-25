@@ -7,6 +7,9 @@ import InvestorPortal from "@/pages/InvestorPortal";
 import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
 import Overview from "@/pages/Overview";
+import PoliciesHub from "@/pages/policies/PoliciesHub";
+import BillingPolicy from "@/pages/policies/BillingPolicy";
+import SafetyPolicy from "@/pages/policies/SafetyPolicy";
 import IntroSequence from "@/components/IntroSequence";
 
 export default function App() {
@@ -42,6 +45,9 @@ export default function App() {
         <Route path="/investor" component={InvestorPortal} />
         <Route path="/investors" component={InvestorPortal} />
         <Route path="/overview" component={Overview} />
+        <Route path="/policies" component={PoliciesHub} />
+        <Route path="/policies/billing" component={BillingPolicy} />
+        <Route path="/policies/safety" component={SafetyPolicy} />
         <Route path="/terms" component={Terms} />
         <Route path="/privacy" component={Privacy} />
         <Route>404 Page Not Found</Route>

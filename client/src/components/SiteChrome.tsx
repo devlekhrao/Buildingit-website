@@ -15,16 +15,6 @@ const NAV_LINKS = [
   { label: "Home", href: "/", external: false },
   { label: "Apps", href: "/apps", external: false },
   { label: "Founders", href: "/founders", external: false },
-  {
-    label: "Privacy",
-    href: isLocalhost ? "/privacy" : "https://policies.buildingit.in/privacy",
-    external: !isLocalhost,
-  },
-  {
-    label: "Terms",
-    href: isLocalhost ? "/terms" : "https://policies.buildingit.in/terms",
-    external: !isLocalhost,
-  },
 ];
 
 export function SiteChrome({ children }: SiteChromeProps) {
@@ -105,24 +95,51 @@ export function SiteChrome({ children }: SiteChromeProps) {
           </div>
 
           {mobileMenuOpen && (
-            <div className="md:hidden border-t border-black/15 bg-white px-5 py-6 flex flex-col gap-4 text-base font-sans font-medium">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2 border-b border-black/10 ${navLinkClass(item.href)}`}
-                >
-                  {item.label}
+            <div className="md:hidden fixed inset-0 z-[60] bg-white flex flex-col justify-between p-6 h-screen w-screen">
+              <div className="flex items-center justify-between h-12 border-b border-black/15 pb-4">
+                <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                  <img
+                    src="/logo.png"
+                    alt="buildingit"
+                    className="h-7 object-contain cursor-pointer"
+                  />
                 </Link>
-              ))}
-              <Link
-                href="/investor"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-2 text-center py-3 bg-black text-white text-sm font-medium tracking-wide"
-              >
-                Investor Portal →
-              </Link>
+                <button
+                  type="button"
+                  aria-label="Close navigation menu"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 -mr-2 text-black hover:bg-black/5 rounded-lg transition-colors"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              <nav className="flex flex-col gap-6 my-auto">
+                {NAV_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`text-3xl font-bold tracking-tight transition-colors ${
+                      location === item.href
+                        ? "text-black"
+                        : "text-gray-400 hover:text-black"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+
+              <div className="pt-6 border-t border-black/15">
+                <Link
+                  href="/investor"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block w-full text-center py-4 bg-black text-white text-sm font-medium tracking-wide"
+                >
+                  Investor Portal →
+                </Link>
+              </div>
             </div>
           )}
 
@@ -194,9 +211,11 @@ export function SiteChrome({ children }: SiteChromeProps) {
                   Legal
                 </p>
                 <ul className="space-y-2.5 text-gray-300">
+                  <li><Link href="/policies" className="hover:text-white transition-colors">All Policies</Link></li>
                   <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
                   <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
-                  <li><Link href="/overview" className="hover:text-white transition-colors">Policies Overview</Link></li>
+                  <li><Link href="/policies/billing" className="hover:text-white transition-colors">Subscriptions &amp; Tax</Link></li>
+                  <li><Link href="/policies/safety" className="hover:text-white transition-colors">Data &amp; Safety</Link></li>
                 </ul>
               </div>
             </div>

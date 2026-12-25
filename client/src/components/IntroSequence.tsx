@@ -19,6 +19,7 @@ const INTRO_LOGOS = [
   { name: "ZX", key: "zx" },
   { name: "Grid", key: "grid" },
   { name: "FirstFeedback", key: "firstfeedback" },
+  { name: "givemetea*", key: "givemetea" },
 ];
 
 type Stage = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -275,7 +276,7 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
             Building super-intelligence for every business domain
           </p>
 
-          <div className="flex items-end gap-2 sm:gap-8 px-3.5 sm:px-14 py-4 sm:py-10 rounded-[26px] sm:rounded-[42px] bg-white/70 backdrop-blur-2xl border border-black/10 shadow-[0_25px_70px_rgba(0,0,0,0.12)] max-w-full">
+          <div className="flex items-end gap-1.5 sm:gap-6 md:gap-8 px-3 sm:px-12 md:px-14 py-3.5 sm:py-8 md:py-10 rounded-[24px] sm:rounded-[42px] bg-white/70 backdrop-blur-2xl border border-black/10 shadow-[0_25px_70px_rgba(0,0,0,0.12)] max-w-full">
             {INTRO_LOGOS.map((logo, i) => {
               const focusIdx = hoveredDockIdx !== null ? hoveredDockIdx : activeWaveIdx;
               const dist = focusIdx >= 0 ? Math.abs(focusIdx - i) : 99;
@@ -303,7 +304,7 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
                     </span>
                   )}
                   <div
-                    className={`w-10 h-10 sm:w-28 sm:h-28 rounded-[12px] sm:rounded-[28px] border flex items-center justify-center p-1.5 sm:p-5 transition-colors duration-300 ${
+                    className={`w-9 h-9 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-[10px] sm:rounded-[28px] border flex items-center justify-center p-1.5 sm:p-4 md:p-5 transition-colors duration-300 ${
                       isActive
                         ? "bg-black border-black shadow-[0_14px_32px_rgba(0,0,0,0.28)]"
                         : "bg-white border-black/15 shadow-[0_8px_20px_rgba(0,0,0,0.08)]"
@@ -313,13 +314,17 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
                       src={
                         logo.key === "jyanipur"
                           ? "/logojyanipur.png"
+                          : logo.key === "givemetea"
+                          ? "/givemetea.svg"
                           : isActive
                           ? `/${logo.key}_white.png`
                           : `/${logo.key}_black.png`
                       }
                       alt={logo.name}
                       className={`w-full h-full object-contain transition-all duration-300 ${
-                        logo.key === "jyanipur" && isActive ? "invert" : ""
+                        (logo.key === "jyanipur" || logo.key === "givemetea") && isActive
+                          ? "invert"
+                          : ""
                       }`}
                     />
                   </div>

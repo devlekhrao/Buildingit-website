@@ -71,6 +71,15 @@ const VENTURES: Venture[] = [
     desc: "Real-time user feedback ingestion and automated sentiment routing infrastructure.",
     metric: "UNDER DEVELOPMENT",
   },
+  {
+    id: "08",
+    logoKey: "givemetea",
+    name: "Consumer Platform",
+    appName: "givemetea*",
+    desc: "A curated digital platform and consumer experience engineered under the buildingit ecosystem.",
+    metric: "ACTIVE",
+    url: "https://givemetea.in",
+  },
 ];
 
 export default function Home() {
@@ -171,7 +180,7 @@ export default function Home() {
                     <div className="relative aspect-square w-full max-w-[512px] flex items-center justify-center">
                       <div
                         className={`relative w-full h-full flex items-center justify-center ${
-                          venture.logoKey === "jyanipur"
+                          venture.logoKey === "jyanipur" || venture.logoKey === "givemetea"
                             ? `w-[78%] h-[78%] rounded-[44px] border p-6 transition-colors duration-300 ${
                                 isHovered ? "border-white/20" : "border-black/15"
                               }`
@@ -179,17 +188,31 @@ export default function Home() {
                         }`}
                       >
                         <img
-                          src={venture.logoKey === "jyanipur" ? "/logojyanipur.png" : `/${venture.logoKey}_black.png`}
+                          src={
+                            venture.logoKey === "jyanipur"
+                              ? "/logojyanipur.png"
+                              : venture.logoKey === "givemetea"
+                              ? "/givemetea.svg"
+                              : `/${venture.logoKey}_black.png`
+                          }
                           alt={`${venture.appName} logo`}
                           className={`w-full h-full object-contain transition-all duration-500 ${
                             isHovered ? "opacity-0 scale-95" : "opacity-100 scale-100"
                           }`}
                         />
                         <img
-                          src={venture.logoKey === "jyanipur" ? "/logojyanipur.png" : `/${venture.logoKey}_white.png`}
+                          src={
+                            venture.logoKey === "jyanipur"
+                              ? "/logojyanipur.png"
+                              : venture.logoKey === "givemetea"
+                              ? "/givemetea.svg"
+                              : `/${venture.logoKey}_white.png`
+                          }
                           alt={`${venture.appName} logo`}
                           className={`w-full h-full object-contain absolute inset-0 m-auto transition-all duration-500 ${
-                            venture.logoKey === "jyanipur" ? "invert p-6 " : ""
+                            venture.logoKey === "jyanipur" || venture.logoKey === "givemetea"
+                              ? "invert p-6 "
+                              : ""
                           }${
                             isHovered ? "opacity-100 scale-105" : "opacity-0 scale-95"
                           }`}
