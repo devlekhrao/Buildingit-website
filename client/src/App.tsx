@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Switch, Route } from "wouter";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
+import Ecosystem from "@/pages/Ecosystem";
 import Founders from "@/pages/Founders";
 import InvestorPortal from "@/pages/InvestorPortal";
 import Terms from "@/pages/policies/Terms";
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="/" component={isPoliciesSubdomain ? Overview : Home} />
         <Route path="/apps" component={Products} />
         <Route path="/products" component={Products} />
+        <Route path="/ecosystem" component={Ecosystem} />
         <Route path="/founders" component={Founders} />
         <Route path="/investor" component={InvestorPortal} />
         <Route path="/investors" component={InvestorPortal} />

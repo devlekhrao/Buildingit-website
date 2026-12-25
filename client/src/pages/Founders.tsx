@@ -1,5 +1,6 @@
 import { SiteChrome } from "@/components/SiteChrome";
 import { Link } from "wouter";
+import { ArrowUpRight } from "lucide-react";
 
 const PRINCIPLES = [
   {
@@ -22,18 +23,95 @@ const PRINCIPLES = [
 export default function Founders() {
   return (
     <SiteChrome>
+      {/* HERO SECTION */}
       <section className="border-b border-black/15 blueprint-bg-light p-8 md:p-16 lg:p-24 bg-white">
         <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 mb-6">
-          Leadership &amp; Architecture
+          People Who Are buildingit
         </p>
-        <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-display leading-[0.95] text-black max-w-5xl mb-8">
-          Built by engineers who refuse fragmented systems.
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-display leading-[1.02] text-black max-w-5xl mb-8">
+          When the world needs it, <br className="hidden sm:block" />
+          <span className="inline-flex flex-wrap items-center gap-4 mt-2">
+            <span>we are</span>
+            <img
+              src="/logo.png"
+              alt="buildingit"
+              className="h-10 sm:h-14 md:h-16 lg:h-20 object-contain inline-block"
+            />
+          </span>
         </h1>
         <p className="text-lg md:text-xl text-gray-600 max-w-2xl leading-relaxed">
           buildingit Private Limited was founded on a simple thesis: the next era of global technology belongs to unified, super-intelligent operating systems—not scattered apps.
         </p>
       </section>
 
+      {/* PEOPLE WHO ARE BUILDINGIT (FOUNDER & CO-FOUNDER) */}
+      <section className="border-b border-black/15 bg-white">
+        <div className="border-b border-black/15 px-8 md:px-16 py-6 flex items-center justify-between">
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-black">
+            Leadership
+          </h2>
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500">
+            Founders
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 w-full">
+          {/* FOUNDER: PAVAN DEV SUTHAR */}
+          <div className="p-8 md:p-14 border-b md:border-b-0 md:border-r border-black/15 flex flex-col justify-between gap-8">
+            <div className="aspect-square w-full max-w-md overflow-hidden border border-black/15 bg-gray-50">
+              <img
+                src="/pavan.suthar.png"
+                alt="Pavan Dev Suthar"
+                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+              />
+            </div>
+
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 mb-2">
+                  Founder
+                </p>
+                <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-black">
+                  Pavan Dev Suthar
+                </h3>
+              </div>
+
+              <a
+                href="https://www.linkedin.com/in/pavan-dev-suthar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-black/25 px-4 py-2.5 text-xs font-mono uppercase tracking-widest text-black hover:bg-black hover:text-white transition-colors"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* CO-FOUNDER PLACEHOLDER */}
+          <div className="p-8 md:p-14 flex flex-col justify-between gap-8 bg-gray-50/40">
+            <div className="aspect-square w-full max-w-md border border-dashed border-black/20 bg-white flex flex-col items-center justify-center p-8 text-center">
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-2">
+                Portrait Pending
+              </span>
+              <p className="text-sm text-gray-500 max-w-xs">
+                Co-Founder profile &amp; portrait coming soon.
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 mb-2">
+                Co-Founder
+              </p>
+              <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-400">
+                Co-Founder
+              </h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOUNDERS NOTE */}
       <section className="grid grid-cols-1 md:grid-cols-12 border-b border-black/15 bg-gray-50 text-black">
         <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-black/10 p-8 md:p-14">
           <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">
@@ -48,7 +126,7 @@ export default function Founders() {
             Modern software is broken into thousands of incompatible silos. Businesses juggle dozens of disconnected SaaS tools; users surrender their privacy across fragmented browsers and networks; physical industries like construction still run on decades-old workflows.
           </p>
           <p>
-            We started buildingit to architect the connective tissue—and ultimately a super-intelligence application that operates across every business domain. From Empty OS and Black Hole Browser to Three Pillars, Jyanipur, ZX, Grid, and FirstFeedback, each venture solves a critical layer of the stack.
+            We started buildingit to architect the connective tissue—and ultimately a super-intelligence application that operates across every business domain. From Empty OS and Black Hole Browser to Three Pillars, Jyanipur, ZX, Grid, FirstFeedback, and givemetea*, each venture solves a critical layer of the stack.
           </p>
           <div className="pt-6 border-t border-black/10 flex items-center justify-between">
             <span className="text-xs font-mono uppercase tracking-widest text-gray-500">
@@ -58,12 +136,13 @@ export default function Founders() {
               href="/apps"
               className="text-xs font-mono uppercase tracking-widest text-black hover:underline"
             >
-              Explore 07 Apps →
+              Explore Apps →
             </Link>
           </div>
         </div>
       </section>
 
+      {/* OPERATING PRINCIPLES */}
       <section className="grid grid-cols-1 md:grid-cols-3 w-full bg-white">
         {PRINCIPLES.map((item, idx) => (
           <div

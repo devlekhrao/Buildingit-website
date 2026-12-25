@@ -14,6 +14,7 @@ const isLocalhost =
 const NAV_LINKS = [
   { label: "Home", href: "/", external: false },
   { label: "Apps", href: "/apps", external: false },
+  { label: "Ecosystem", href: "/ecosystem", external: false },
   { label: "Founders", href: "/founders", external: false },
 ];
 
