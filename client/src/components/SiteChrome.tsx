@@ -14,7 +14,7 @@ const isLocalhost =
 const NAV_LINKS = [
   { label: "Home", href: "/", external: false },
   { label: "Apps", href: "/apps", external: false },
-  { label: "Founders", href: "/founders", external: false },
+  { label: "People", href: "/people", external: false },
 ];
 
 export function SiteChrome({ children }: SiteChromeProps) {
@@ -190,7 +190,7 @@ export function SiteChrome({ children }: SiteChromeProps) {
                 </p>
                 <ul className="space-y-2.5 text-gray-300">
                   <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-                  <li><Link href="/founders" className="hover:text-white transition-colors">Founders</Link></li>
+                  <li><Link href="/people" className="hover:text-white transition-colors">People</Link></li>
                   <li><Link href="/investor" className="hover:text-white transition-colors">Investor Portal</Link></li>
                 </ul>
               </div>

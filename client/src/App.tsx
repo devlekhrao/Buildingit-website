@@ -41,6 +41,7 @@ export default function App() {
         <Route path="/" component={isPoliciesSubdomain ? Overview : Home} />
         <Route path="/apps" component={Products} />
         <Route path="/products" component={Products} />
+        <Route path="/people" component={Founders} />
         <Route path="/founders" component={Founders} />
         <Route path="/investor" component={InvestorPortal} />
         <Route path="/investors" component={InvestorPortal} />

@@ -35,12 +35,12 @@ export default function Founders() {
             <img
               src="/logo.png"
               alt="buildingit"
-              className="h-9 sm:h-12 md:h-14 lg:h-[4.5rem] w-auto object-contain inline-block -translate-y-[2px] sm:-translate-y-[4px]"
+              className="h-9 sm:h-12 md:h-14 lg:h-[4.25rem] w-auto object-contain inline-block translate-y-[6px]"
             />
           </span>
         </h1>
         <p className="text-lg md:text-xl text-gray-600 max-w-2xl leading-relaxed">
-          Building It Private Limited was founded on a simple thesis: the next era of global technology belongs to unified, super-intelligent operating systems—not scattered apps.
+          Building It Private Limited was founded on a simple thesis: the next era of global technology belongs to unified, super-intelligent ecosystems—not scattered apps.
         </p>
       </section>
 
@@ -51,13 +51,13 @@ export default function Founders() {
             Leadership
           </h2>
           <span className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500">
-            Founders
+            Leadership
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 w-full">
-          {/* FOUNDER: PAVAN DEV SUTHAR */}
-          <div className="p-8 md:p-14 border-b md:border-b-0 md:border-r border-black/15 flex flex-col justify-between gap-8">
+          {/* 1. FOUNDER, DIRECTOR: PAVAN DEV SUTHAR */}
+          <div className="p-8 md:p-14 border-b md:border-r border-black/15 flex flex-col justify-between gap-8">
             <div className="aspect-square w-full max-w-md overflow-hidden border border-black/15 bg-gray-50">
               <img
                 src="/pavan.suthar.png"
@@ -66,10 +66,10 @@ export default function Founders() {
               />
             </div>
 
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div>
                 <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 mb-2">
-                  Founder
+                  Founder, Director
                 </p>
                 <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-black">
                   Pavan Dev Suthar
@@ -80,7 +80,7 @@ export default function Founders() {
                 href="https://www.linkedin.com/in/pavan-dev-suthar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-black/25 px-4 py-2.5 text-xs font-mono uppercase tracking-widest text-black hover:bg-black hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 border border-black/25 px-4 py-2.5 text-xs font-mono uppercase tracking-widest text-black hover:bg-black hover:text-white transition-colors self-start sm:self-end"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -88,14 +88,35 @@ export default function Founders() {
             </div>
           </div>
 
-          {/* CO-FOUNDER PLACEHOLDER */}
-          <div className="p-8 md:p-14 flex flex-col justify-between gap-8 bg-gray-50/40">
+          {/* 2. DIRECTOR */}
+          <div className="p-8 md:p-14 border-b border-black/15 flex flex-col justify-between gap-8 bg-gray-50/40">
             <div className="aspect-square w-full max-w-md border border-dashed border-black/20 bg-white flex flex-col items-center justify-center p-8 text-center">
               <span className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-2">
                 Portrait Pending
               </span>
               <p className="text-sm text-gray-500 max-w-xs">
-                Co-Founder profile &amp; portrait coming soon.
+                Director portrait &amp; profile coming soon.
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 mb-2">
+                Director
+              </p>
+              <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-400">
+                Director
+              </h3>
+            </div>
+          </div>
+
+          {/* 3. CO-FOUNDER */}
+          <div className="p-8 md:p-14 border-b md:border-b-0 md:border-r border-black/15 flex flex-col justify-between gap-8 bg-gray-50/40">
+            <div className="aspect-square w-full max-w-md border border-dashed border-black/20 bg-white flex flex-col items-center justify-center p-8 text-center">
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-2">
+                Portrait Pending
+              </span>
+              <p className="text-sm text-gray-500 max-w-xs">
+                Co-Founder portrait &amp; profile coming soon.
               </p>
             </div>
 
@@ -105,6 +126,27 @@ export default function Founders() {
               </p>
               <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-400">
                 Co-Founder
+              </h3>
+            </div>
+          </div>
+
+          {/* 4. CMO */}
+          <div className="p-8 md:p-14 flex flex-col justify-between gap-8 bg-gray-50/40">
+            <div className="aspect-square w-full max-w-md border border-dashed border-black/20 bg-white flex flex-col items-center justify-center p-8 text-center">
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-2">
+                Portrait Pending
+              </span>
+              <p className="text-sm text-gray-500 max-w-xs">
+                CMO portrait &amp; profile coming soon.
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 mb-2">
+                CMO · Chief Marketing Officer
+              </p>
+              <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-400">
+                Chief Marketing Officer
               </h3>
             </div>
           </div>
