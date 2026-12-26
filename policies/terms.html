@@ -3,42 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms of Service — buildingit</title>
+  <title>BuildingIt Terms of Service — policies.buildingit.in</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>body { font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }</style>
+  <style>
+    body { font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    @page {
+      size: A4;
+      margin: 20mm 18mm;
+    }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt !important; line-height: 1.5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      main { padding: 14mm 16mm !important; margin: 0 auto !important; max-width: 100% !important; box-sizing: border-box !important; }
+      .print-only-header { display: flex !important; }
+      section, tr, table { break-inside: avoid; page-break-inside: avoid; }
+      h1 { font-size: 22pt !important; }
+      h2 { font-size: 13pt !important; }
+    }
+  </style>
 </head>
 <body class="bg-white text-black min-h-screen flex flex-col">
-  <header class="border-b border-black/15 px-6 md:px-12 h-20 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-50">
-    <a href="/" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
+  <header class="border-b border-black/15 px-6 md:px-10 h-16 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-50">
+    <a href="/index.html" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
     <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
-      <a href="/" class="hover:text-black">Overview</a>
-      <a href="/privacy" class="hover:text-black">Privacy</a>
-      <a href="/terms" class="text-black font-semibold">Terms</a>
-      <a href="/billing" class="hover:text-black">Billing &amp; Tax</a>
-      <a href="/safety" class="hover:text-black">Data &amp; Safety</a>
+      <a href="/index.html" class="hover:text-black">Overview</a>
+      <a href="/privacy.html" class="hover:text-black">Privacy</a>
+      <a href="/terms.html" class="text-black font-semibold">Terms</a>
+      <a href="/billing.html" class="hover:text-black">Billing &amp; Tax</a>
+      <a href="/safety.html" class="hover:text-black">Data &amp; Safety</a>
     </nav>
     <a href="https://www.buildingit.in" class="text-xs uppercase tracking-widest border border-black/25 px-4 py-2 hover:bg-black hover:text-white transition-colors">buildingit.in →</a>
   </header>
 
-  <main class="flex-1 max-w-4xl mx-auto px-6 md:px-12 py-16 space-y-12">
-    <div>
-      <p class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">Effective December 2026</p>
-      <h1 class="text-5xl font-bold tracking-tight mb-4">Terms of Service</h1>
-      <p class="text-gray-600 text-lg">Operational rules, Empty Account responsibilities, intellectual property, warranties, and liability governing Building It Private Limited.</p>
+  <main class="flex-1 w-full px-6 md:px-10 py-8">
+    <div class="print-only-header hidden items-center justify-between border-b border-black/20 pb-4 mb-6">
+      <div class="flex items-center gap-3">
+        <img src="/logo.png" alt="buildingit" class="h-7 object-contain" />
+        <span class="text-xs font-semibold uppercase tracking-widest text-black">Building It Private Limited</span>
+      </div>
+      <div class="text-right text-[10px] uppercase tracking-widest text-gray-600">
+        <div>policies.buildingit.in</div>
+        <div>Effective: 26 December 2026 · v1.0</div>
+      </div>
     </div>
 
-    <div class="space-y-10 divide-y divide-black/15">
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">01. Relationship with buildingit</h2><p class="text-gray-700 leading-relaxed">By accessing Empty OS, Black Hole Browser, Three Pillars, Jyanipur, ZX, Grid, FirstFeedback, or givemetea*, you agree to these Terms with Building It Private Limited.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">02. Acceptable Use &amp; Anti-Abuse</h2><p class="text-gray-700 leading-relaxed">You must not introduce malware, hack, reverse-engineer proprietary models, or abuse our systems. Your content remains yours; you grant us a limited licence to operate and secure the services.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">03. Software Licence &amp; IP</h2><p class="text-gray-700 leading-relaxed">We grant a worldwide, non-exclusive, royalty-free, personal, non-assignable licence to use our software. All buildingit trademarks and architectures remain our exclusive property.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">04. Warranties, Liability &amp; Governing Law</h2><p class="text-gray-700 leading-relaxed">Services are provided with reasonable skill and care. Liability for business users is capped at the greater of US$500 or 125% of fees paid in the prior 12 months. Contact legal@buildingit.in.</p></section>
+    <div class="border-b border-black/15 pb-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gray-500">POLICIES.BUILDINGIT.IN • MASTER TERMS &amp; CONDITIONS UMBRELLA</p>
+        <div class="no-print flex items-center gap-3">
+          <button onclick="window.print()" class="bg-black text-white px-3.5 py-1.5 text-[11px] uppercase tracking-widest hover:bg-gray-800 transition-colors cursor-pointer">
+            Download / Save PDF ↓
+          </button>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 mb-3">
+        <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="b-clip-terms"><rect x="20" y="12" width="24" height="24" rx="6" /></clipPath></defs>
+          <rect x="12" y="6" width="40" height="52" rx="6" fill="#000000"/>
+          <image href="/favicon.svg" x="16" y="8" width="32" height="32" clip-path="url(#b-clip-terms)" />
+          <line x1="22" y1="42" x2="42" y2="42" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <line x1="22" y1="49" x2="34" y2="49" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">BuildingIt Terms of Service &amp; Acceptable Use</h1>
+      </div>
+      <p class="text-[11px] uppercase tracking-widest text-gray-500 mb-4">
+        Contracting Entity: Building It Private Limited • Effective Date: 26 December 2026 • Version: 1.0 • Archive: policies.buildingit.in/archive
+      </p>
+      <p class="text-gray-700 text-sm sm:text-base leading-relaxed bg-gray-50 border border-black/10 p-4 max-w-4xl">
+        <strong>Umbrella Scope:</strong> This single master agreement consolidates BuildingIt’s Terms of Service, Terms of Use, and Acceptable Use Policy (AUP) across our holding company and nine (9) applications. By accessing or using any BuildingIt service, API, SDK, or site, you accept this unified instrument.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8">
+      <aside class="no-print lg:col-span-3">
+        <div class="lg:sticky lg:top-24">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gray-400 mb-4">Contents</p>
+          <ul id="toc-list" class="space-y-2.5 text-sm text-gray-500 border-l border-black/15 pl-4">
+            <li><a href="#sec-provider" class="hover:text-black transition-colors block">Provider, Relationship &amp; Age Requirements</a></li>
+            <li><a href="#sec-hierarchy" class="hover:text-black transition-colors block">Umbrella Hierarchy, Precedence &amp; Scope</a></li>
+            <li><a href="#sec-aup" class="hover:text-black transition-colors block">Terms of Use &amp; Acceptable Use Policy (AUP)</a></li>
+            <li><a href="#sec-content" class="hover:text-black transition-colors block">Content in BuildingIt Services &amp; License</a></li>
+            <li><a href="#sec-accounts" class="hover:text-black transition-colors block">Accounts, Organizations, Billing &amp; Network Costs</a></li>
+            <li><a href="#sec-software" class="hover:text-black transition-colors block">Software License &amp; Open-Source Components</a></li>
+            <li><a href="#sec-liability" class="hover:text-black transition-colors block">Warranties, Disclaimers &amp; Liability</a></li>
+            <li><a href="#sec-enforcement" class="hover:text-black transition-colors block">Enforcement, Suspension, Termination &amp; Appeals</a></li>
+            <li><a href="#sec-governing" class="hover:text-black transition-colors block">Governing Law, Disputes &amp; Changes</a></li>
+            <li><a href="#sec-contact" class="hover:text-black transition-colors block">Contact &amp; Credentials</a></li>
+            <li><a href="#sec-definitions" class="hover:text-black transition-colors block">Related Documents &amp; Key Definitions</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 max-w-4xl space-y-12 divide-y divide-black/15">
+        <section id="sec-provider" class="pt-2 space-y-4">
+          <h2 class="text-2xl font-bold">1. Provider, Relationship &amp; Age Requirements</h2>
+          <p class="text-gray-700 leading-relaxed">The Services are provided by, and you are contracting with, Building It Private Limited (“BuildingIt,” “we,” “us,” or “our”), organized under the laws of India, together with its affiliates and subsidiaries operating the BuildingIt portfolio.</p>
+          <p class="text-gray-700 leading-relaxed">You must meet the minimum age required under applicable law to manage your own BuildingIt Account. If you are under that age, a parent or legal guardian must authorize your use and assumes responsibility for activity on the account.</p>
+        </section>
+
+        <section id="sec-hierarchy" class="pt-8 space-y-4">
+          <h2 class="text-2xl font-bold">2. Umbrella Hierarchy, Precedence &amp; Nine-Application Scope</h2>
+          <div class="overflow-x-auto border border-black/15">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-gray-50 border-b border-black/15 text-xs uppercase tracking-wider text-gray-500">
+                <tr><th class="p-3">Instrument Layer</th><th class="p-3">Primary Function</th><th class="p-3">Precedence Rule</th></tr>
+              </thead>
+              <tbody class="divide-y divide-black/10">
+                <tr><td class="p-3 font-semibold">Executed Enterprise Order / DPA</td><td class="p-3">Negotiated B2B SLAs and data-processing terms.</td><td class="p-3">Controls over conflicting umbrella clauses.</td></tr>
+                <tr><td class="p-3 font-semibold">App-Specific Additional Terms</td><td class="p-3">Age gates, payment rules, AI disclosures.</td><td class="p-3">Controls for that specific app.</td></tr>
+                <tr><td class="p-3 font-semibold">Umbrella Terms &amp; AUP (This Document)</td><td class="p-3">Core contract, user conduct, IP, liability.</td><td class="p-3">Default baseline across all 9 apps.</td></tr>
+                <tr><td class="p-3 font-semibold">Privacy Policy &amp; Notices</td><td class="p-3">Collection, purposes, consent, grievance rights.</td><td class="p-3">Governs personal data.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-aup" class="pt-8 space-y-4">
+          <h2 class="text-2xl font-bold">3. Terms of Use &amp; Acceptable Use Policy (AUP)</h2>
+          <p class="text-gray-700 leading-relaxed">Your permission to use the Services continues only while you comply with this umbrella agreement, applicable laws (export controls, sanctions, anti-fraud, data-protection), and third-party rights. You may not submit inputs designed to extract system prompts, bypass safety classifiers, exfiltrate tenant data, introduce malware, DDoS, scrape without authorization, or reverse-engineer proprietary code/models. Report abuse to <strong>abuse@buildingit.in</strong>.</p>
+        </section>
+
+        <section id="sec-content" class="pt-8 space-y-4">
+          <h2 class="text-2xl font-bold">4. Content in BuildingIt Services &amp; License</h2>
+          <p class="text-gray-700 leading-relaxed"><strong>4.1 Your Content:</strong> You retain all IP rights in Your Content. You grant BuildingIt a worldwide, non-exclusive, royalty-free license to host, reproduce, distribute, format, and display Your Content solely to operate, secure, and improve the Services.</p>
+          <p class="text-gray-700 leading-relaxed"><strong>4.2 BuildingIt &amp; Third-Party Content:</strong> BuildingIt and its licensors retain all rights in our software, models, UI, trademarks, and brand assets. Do not remove or alter legal notices or branding.</p>
+        </section>
+
+        <section id="sec-accounts" class="pt-8 space-y-4">
+          <h2 class="text-2xl font-bold">5. Accounts, Organizations, Billing &amp; Network Costs</h2>
+          <p class="text-gray-700 leading-relaxed">You are responsible for safeguarding credentials and enabling MFA. Organization administrators may provision, audit, or suspend managed accounts. Paid plans, auto-renewals, and chargebacks are processed via <strong>Razorpay</strong> and are subject to applicable GST/taxes. Subscriptions renew unless canceled prior to the billing cycle. By completing a paid checkout, you also agree to <a href="https://razorpay.com/terms/" target="_blank" rel="noopener noreferrer" class="underline font-medium">Razorpay’s Terms of Use</a>. You are responsible for carrier/ISP data charges.</p>
+        </section>
+
+        <section id="sec-software" class="pt-8 space-y-4">
+          <h2 class="text-2xl font-bold">6. Software License &amp; Open-Source Components</h2>
+          <p class="text-gray-700 leading-relaxed">BuildingIt grants you a personal, non-exclusive, non-transferable, non-assignable, royalty-free, revocable license to use downloadable or preloaded software solely in connection with the Services. Open-source components remain governed by their respective licenses.</p>
+        </section>
+
+        <section id="sec-liability" class="pt-8 space-y-4">
+          <h2 class="text-2xl font-bold">7. Warranties, Disclaimers &amp; Liability</h2>
+          <p class="text-gray-700 leading-relaxed">We provide the Services using reasonable skill and care, otherwise “as is” and “as available.” Nothing limits liability where prohibited by law (fraud, willful misconduct). For business/organization users, liability is capped at 125% of fees paid in the prior 12 months (or US$500), and business users indemnify BuildingIt against third-party claims from unlawful use.</p>
+        </section>
+
+        <section id="sec-enforcement" class="pt-8 space-y-4">
+          <h2 class="text-2xl font-bold">8. Enforcement, Suspension, Termination &amp; Appeals</h2>
+          <p class="text-gray-700 leading-relaxed">We may remove content, throttle APIs, or suspend/terminate accounts for material breaches, security threats, or legal orders, providing notice and an opportunity to appeal where reasonably practicable.</p>
+        </section>
+
+        <section id="sec-governing" class="pt-8 space-y-4">
+          <h2 class="text-2xl font-bold">9. Governing Law, Disputes &amp; Changes</h2>
+          <p class="text-gray-700 leading-relaxed">These Terms are governed by the laws of India, without regard to conflict-of-laws rules. Material updates will carry advance notice where feasible; continued use after the effective date constitutes acceptance.</p>
+        </section>
+
+        <section id="sec-contact" class="pt-8 space-y-4">
+          <h2 class="text-2xl font-bold">10. Contact &amp; Credentials</h2>
+          <p class="text-gray-700 leading-relaxed">Legal &amp; Terms: <strong>legal@buildingit.in</strong> · Trust &amp; Abuse: <strong>abuse@buildingit.in</strong> · Support &amp; Appeals: <strong>support@buildingit.in</strong> · Copyright / IP: <strong>ip@buildingit.in</strong>.</p>
+        </section>
+
+        <section id="sec-definitions" class="pt-8 space-y-3">
+          <h2 class="text-2xl font-bold">11. Related Documents &amp; Key Definitions</h2>
+          <p class="text-gray-700 leading-relaxed"><strong>Affiliate:</strong> Any entity controlling, controlled by, or under common control with BuildingIt. <strong>Business User:</strong> Any user acting in a commercial capacity. <strong>Consumer:</strong> An individual using Services for personal, non-commercial purposes. <strong>Services:</strong> The nine applications, websites, APIs, and SDKs governed by policies.buildingit.in.</p>
+        </section>
+      </div>
     </div>
   </main>
 
   <footer class="bg-black text-white px-6 md:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
     <span>© 2026 Building It Private Limited. All rights reserved.</span>
-    <span>policies.buildingit.in</span>
+    <div class="flex items-center gap-3">
+      <span>Official Payment Gateway Partner:</span>
+      <a href="https://razorpay.com/" target="_blank" rel="noopener noreferrer" class="bg-white px-2.5 py-1 rounded flex items-center">
+        <img src="/images/legal/razorpay-logo.svg" alt="Razorpay" class="h-4 w-auto object-contain" />
+      </a>
+    </div>
   </footer>
+  <script>
+    const tocLinks = document.querySelectorAll('#toc-list a');
+    const sections = document.querySelectorAll('section[id^="sec-"]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach((link) => {
+            link.classList.remove('text-black', 'font-semibold', 'border-l-2', 'border-black', '-ml-[17px]', 'pl-4');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.classList.add('text-black', 'font-semibold', 'border-l-2', 'border-black', '-ml-[17px]', 'pl-4');
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
 </body>
 </html>

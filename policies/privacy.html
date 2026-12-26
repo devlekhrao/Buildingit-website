@@ -3,43 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — buildingit</title>
+  <title>BuildingIt Privacy Policy — policies.buildingit.in</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>body { font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }</style>
+  <style>
+    body { font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    @page {
+      size: A4;
+      margin: 20mm 18mm;
+    }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt !important; line-height: 1.5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      main { padding: 14mm 16mm !important; margin: 0 auto !important; max-width: 100% !important; box-sizing: border-box !important; }
+      .print-only-header { display: flex !important; }
+      section, tr, table { break-inside: avoid; page-break-inside: avoid; }
+      h1 { font-size: 22pt !important; }
+      h2 { font-size: 13pt !important; }
+    }
+  </style>
 </head>
 <body class="bg-white text-black min-h-screen flex flex-col">
-  <header class="border-b border-black/15 px-6 md:px-12 h-20 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-50">
-    <a href="/" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
+  <header class="border-b border-black/15 px-6 md:px-10 h-16 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-50">
+    <a href="/index.html" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
     <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
-      <a href="/" class="hover:text-black">Overview</a>
-      <a href="/privacy" class="text-black font-semibold">Privacy</a>
-      <a href="/terms" class="hover:text-black">Terms</a>
-      <a href="/billing" class="hover:text-black">Billing &amp; Tax</a>
-      <a href="/safety" class="hover:text-black">Data &amp; Safety</a>
+      <a href="/index.html" class="hover:text-black">Overview</a>
+      <a href="/privacy.html" class="text-black font-semibold">Privacy</a>
+      <a href="/terms.html" class="hover:text-black">Terms</a>
+      <a href="/billing.html" class="hover:text-black">Billing &amp; Tax</a>
+      <a href="/safety.html" class="hover:text-black">Data &amp; Safety</a>
     </nav>
     <a href="https://www.buildingit.in" class="text-xs uppercase tracking-widest border border-black/25 px-4 py-2 hover:bg-black hover:text-white transition-colors">buildingit.in →</a>
   </header>
 
-  <main class="flex-1 max-w-4xl mx-auto px-6 md:px-12 py-16 space-y-12">
-    <div>
-      <p class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">Effective December 2026</p>
-      <h1 class="text-5xl font-bold tracking-tight mb-4">Privacy Policy</h1>
-      <p class="text-gray-600 text-lg">Comprehensive data governance, zero-telemetry commitments, cryptographic security standards, and user rights across Building It Private Limited.</p>
+  <main class="flex-1 w-full px-6 md:px-10 py-8">
+    <div class="print-only-header hidden items-center justify-between border-b border-black/20 pb-4 mb-6">
+      <div class="flex items-center gap-3">
+        <img src="/logo.png" alt="buildingit" class="h-7 object-contain" />
+        <span class="text-xs font-semibold uppercase tracking-widest text-black">Building It Private Limited</span>
+      </div>
+      <div class="text-right text-[10px] uppercase tracking-widest text-gray-600">
+        <div>policies.buildingit.in</div>
+        <div>Effective: 26 December 2026 · v1.0</div>
+      </div>
     </div>
 
-    <div class="space-y-10 divide-y divide-black/15">
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">01. Introduction &amp; Scope</h2><p class="text-gray-700 leading-relaxed">This Privacy Policy explains how Building It Private Limited collects, uses, encrypts, and protects information across Empty OS, Black Hole Browser, Three Pillars, Jyanipur, ZX, Grid, FirstFeedback, and givemetea*.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">02. Information We Collect</h2><p class="text-gray-700 leading-relaxed">We collect Empty Account details (name, email, cryptographic keys), workspace content you upload, and operational metadata (IP address, crash reports). In Black Hole Browser, browsing history and session state remain isolated in volatile memory.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">03. Why We Collect Data</h2><p class="text-gray-700 leading-relaxed">To deliver and maintain services, authenticate sessions, power opt-in super-intelligence workflows, and protect against fraud, spam, and abuse.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">04. Privacy Controls, Export &amp; Deletion</h2><p class="text-gray-700 leading-relaxed">You can export or delete your Empty Account data at any time. Contact privacy@buildingit.in for data rights requests.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">05. Security &amp; Retention</h2><p class="text-gray-700 leading-relaxed">All traffic is encrypted with TLS 1.3+ and stored at rest with AES-256. We do not sell personal data to third parties.</p></section>
+    <div class="border-b border-black/15 pb-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gray-500">POLICIES.BUILDINGIT.IN • MASTER PRIVACY DOCUMENTATION</p>
+        <div class="no-print flex items-center gap-3">
+          <button onclick="window.print()" class="bg-black text-white px-3.5 py-1.5 text-[11px] uppercase tracking-widest hover:bg-gray-800 transition-colors cursor-pointer">
+            Download / Save PDF ↓
+          </button>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 mb-3">
+        <!-- Big Privacy Shield Icon with favicon inside -->
+        <svg viewBox="0 0 64 72" class="w-14 h-16 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="b-clip"><rect x="19" y="23" width="26" height="26" rx="7" /></clipPath>
+          </defs>
+          <path d="M32 4L58 14V34C58 50.5 46.8 63.8 32 69C17.2 63.8 6 50.5 6 34V14L32 4Z" fill="#000000" />
+          <path d="M32 8L54 16.5V34C54 48.2 44.5 59.8 32 64.5C19.5 59.8 10 48.2 10 34V16.5L32 8Z" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5" />
+          <image href="/favicon.svg" x="15" y="19" width="34" height="34" clip-path="url(#b-clip)" />
+        </svg>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">BuildingIt Privacy Policy</h1>
+      </div>
+      <p class="text-[11px] uppercase tracking-widest text-gray-500 mb-4">
+        Holding Entity: Building It Private Limited • Effective Date: 26 December 2026 • Version: 1.0 • Archive: policies.buildingit.in/archive
+      </p>
+      <p class="text-gray-700 text-sm sm:text-base leading-relaxed bg-gray-50 border border-black/10 p-4 max-w-4xl">
+        <strong>Plain-Language Summary:</strong> When you use BuildingIt and our nine (9) applications, you entrust us with information. This Privacy Policy explains what we collect, why we process it, when we share it, how we protect it, and how you can review, export, restrict, withdraw consent for, or delete your data.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8">
+      <aside class="no-print lg:col-span-3">
+        <div class="lg:sticky lg:top-24">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gray-400 mb-4">Contents</p>
+          <ul id="toc-list" class="space-y-2.5 text-sm text-gray-500 border-l border-black/15 pl-4">
+            <li><a href="#sec-scope" class="hover:text-black transition-colors block">Scope, Holding Structure &amp; Applicability</a></li>
+            <li><a href="#sec-portfolio" class="hover:text-black transition-colors block">Portfolio Matrix (BuildingIt &amp; Nine Applications)</a></li>
+            <li><a href="#sec-collect" class="hover:text-black transition-colors block">Information We Collect</a></li>
+            <li><a href="#sec-purposes" class="hover:text-black transition-colors block">Purposes &amp; Legal Bases for Processing</a></li>
+            <li><a href="#sec-boundaries" class="hover:text-black transition-colors block">Cross-Application Boundaries &amp; User Controls</a></li>
+            <li><a href="#sec-sharing" class="hover:text-black transition-colors block">Sharing, Disclosures &amp; Managed Accounts</a></li>
+            <li><a href="#sec-transfers" class="hover:text-black transition-colors block">International Data Transfers, Retention &amp; Security</a></li>
+            <li><a href="#sec-children" class="hover:text-black transition-colors block">Children, Persons with Disabilities &amp; Policy Changes</a></li>
+            <li><a href="#sec-rights" class="hover:text-black transition-colors block">Data Principal Rights &amp; Breach Notification</a></li>
+            <li><a href="#sec-grievance" class="hover:text-black transition-colors block">Rights Exercise, Grievance Redressal &amp; Contact</a></li>
+            <li><a href="#sec-regulatory" class="hover:text-black transition-colors block">Regulatory References</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 max-w-4xl space-y-12 divide-y divide-black/15">
+      <section id="sec-scope" class="pt-2 space-y-4">
+        <h2 class="text-2xl font-bold">1. Scope, Holding Structure &amp; Applicability</h2>
+        <p class="text-gray-700 leading-relaxed">This Privacy Policy governs personal data processed by Building It Private Limited (“BuildingIt,” “we,” “us,” or “our”), operating as a holding company together with its subsidiaries, affiliates, and nine (9) applications published under the BuildingIt ecosystem (collectively, the “Services”). Central notices, updates, and archived versions are maintained at policies.buildingit.in.</p>
+        <p class="text-gray-700 leading-relaxed">Where an individual application has specialized data flows—such as financial transactions, conversational AI features, or managed accounts—an App-Specific Privacy Addendum supplements this policy. If a conflict arises between this policy and an app-specific notice or an executed enterprise Data Processing Addendum (DPA), the more protective or contractually controlling instrument governs.</p>
+        <p class="text-gray-700 leading-relaxed">This policy does not cover the independent privacy practices of third-party websites, payment networks, external developers, or linked services that do not incorporate this policy.</p>
+      </section>
+
+      <section id="sec-portfolio" class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">2. Portfolio Matrix (BuildingIt &amp; Nine Applications)</h2>
+        <div class="overflow-x-auto border border-black/15">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-gray-50 border-b border-black/15 text-xs uppercase tracking-wider text-gray-500">
+              <tr><th class="p-3">Service / App</th><th class="p-3">Primary Category</th><th class="p-3">Account / Auth Model</th><th class="p-3">Addendum Route</th></tr>
+            </thead>
+            <tbody class="divide-y divide-black/10">
+              <tr><td class="p-3 font-semibold">BuildingIt Core</td><td class="p-3">Holding Portal &amp; Identity</td><td class="p-3">BuildingIt / Empty SSO</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy</td></tr>
+              <tr><td class="p-3 font-semibold">Empty OS</td><td class="p-3">Cloud Operating System</td><td class="p-3">Personal &amp; Org Managed</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy/apps/empty</td></tr>
+              <tr><td class="p-3 font-semibold">Black Hole Browser</td><td class="p-3">Zero-Telemetry Web Runtime</td><td class="p-3">Ephemeral / Signed-in</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy/apps/blackhole</td></tr>
+              <tr><td class="p-3 font-semibold">Three Pillars</td><td class="p-3">Enterprise SaaS &amp; Capital</td><td class="p-3">Org Managed / SSO</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy/apps/threepillars</td></tr>
+              <tr><td class="p-3 font-semibold">Jyanipur</td><td class="p-3">Construction Tech &amp; Media</td><td class="p-3">Org Managed / Field</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy/apps/jyanipur</td></tr>
+              <tr><td class="p-3 font-semibold">ZX</td><td class="p-3">Digital Networks &amp; Social</td><td class="p-3">BuildingIt Account</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy/apps/zx</td></tr>
+              <tr><td class="p-3 font-semibold">Grid</td><td class="p-3">Digital Commerce &amp; Mesh</td><td class="p-3">Verified Account</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy/apps/grid</td></tr>
+              <tr><td class="p-3 font-semibold">FirstFeedback</td><td class="p-3">Customer Intelligence</td><td class="p-3">Personal &amp; Org Managed</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy/apps/firstfeedback</td></tr>
+              <tr><td class="p-3 font-semibold">givemetea*</td><td class="p-3">Consumer &amp; Digital Experience</td><td class="p-3">Signed-in &amp; Guest</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy/apps/givemetea</td></tr>
+              <tr><td class="p-3 font-semibold">Bitmate</td><td class="p-3">Developer &amp; Digital Tools</td><td class="p-3">BuildingIt Account</td><td class="p-3 font-mono text-xs">policies.buildingit.in/privacy/apps/bitmate</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-collect" class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">3. Information We Collect</h2>
+        <p class="text-gray-700 leading-relaxed"><strong>3.1 Information You Create or Provide:</strong> Account &amp; Profile Details (name, display handle, email, phone, password/passkey credentials, recovery details); Billing &amp; Verification Records (payment tokens, billing address, tax/GST identifiers, invoices); User Content &amp; Communications (documents, blueprints, messages, prompts, uploads, and support tickets).</p>
+        <p class="text-gray-700 leading-relaxed"><strong>3.2 Information Collected Automatically:</strong> Apps, Browsers &amp; Devices (IP address, OS, hardware model, browser type/language, app build version, crash reports, diagnostic telemetry, referrer URLs, timestamps); Unique Identifiers &amp; Storage (HTTP cookies, local storage, session caches, SDK IDs); Activity &amp; Interaction Data; and Communication Metadata.</p>
+        <p class="text-gray-700 leading-relaxed"><strong>3.3 Location Information:</strong> Approximate location derived from IP address for regional content, tax compliance, and fraud defense. Precise location (GPS, Wi-Fi, cell towers, sensors) is collected only when enabled by device or app permissions.</p>
+        <p class="text-gray-700 leading-relaxed"><strong>3.4 External, Public &amp; Partner Sources:</strong> Limited information from publicly accessible sources, threat-intelligence feeds, enterprise domain administrators, payment partners, and authorized integrations.</p>
+      </section>
+
+      <section id="sec-purposes" class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">4. Purposes &amp; Legal Bases for Processing</h2>
+        <p class="text-gray-700 leading-relaxed">We process personal data strictly for specified, explicit, and legitimate purposes aligned with the Digital Personal Data Protection Act, 2023 (DPDP Act, 2023) and international frameworks—covering Service Delivery, Maintenance &amp; Reliability, Safety/Security &amp; Abuse Prevention, Product R&amp;D, Personalization (with granular consent), and Communications &amp; Statutory Compliance. We do not use sensitive personal data for targeted advertising without explicit affirmative consent.</p>
+      </section>
+
+      <section id="sec-boundaries" class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">5. Cross-Application Boundaries &amp; User Controls</h2>
+        <p class="text-gray-700 leading-relaxed">Operating nine applications under one holding company does not authorize silent, unrestricted data commingling. Cross-app linking, history retention, AI context sharing, and personalization are governed by explicit toggles: Account &amp; Profile Controls, Activity &amp; History Controls, Consent Withdrawal, Portability &amp; Deletion, and Browser &amp; OS Controls.</p>
+      </section>
+
+        <section id="sec-sharing" class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">6. Sharing, Disclosures &amp; Managed Accounts</h2>
+        <p class="text-gray-700 leading-relaxed">We disclose personal data only: (a) with your direction or consent; (b) with Organization &amp; Domain Administrators for enterprise-managed accounts; (c) with BuildingIt affiliates and vetted subprocessors bound by confidentiality and security obligations; (d) for legal, regulatory, or safety disclosures; or (e) in corporate transactions subject to confidentiality safeguards.</p>
+        <div class="border border-black/15 bg-gray-50 p-5 space-y-2">
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="text-base font-bold">Payment Processing &amp; Razorpay</h3>
+            <img src="/images/legal/razorpay-logo.svg" alt="Razorpay" class="h-5 w-auto object-contain" />
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed">Paid checkouts across enabled BuildingIt applications are processed by <strong>Razorpay</strong>. Raw card numbers, CVVs, or full banking credentials are never stored on BuildingIt servers; we retain only transaction IDs, billing status, and tax/invoice metadata. See <a href="https://razorpay.com/privacy/" target="_blank" rel="noopener noreferrer" class="underline font-medium">Razorpay’s Privacy Policy</a>.</p>
+        </div>
+      </section>
+
+      <section id="sec-transfers" class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">7. International Data Transfers, Retention &amp; Security</h2>
+        <p class="text-gray-700 leading-relaxed">Data may be hosted and processed in India or other jurisdictions with contractual clauses, encryption, and access controls. We retain data only as long as necessary. Our security program incorporates TLS encryption, encryption at rest, RBAC, MFA, and incident response aligned with CERT-In.</p>
+      </section>
+
+      <section id="sec-children" class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">8. Children, Persons with Disabilities &amp; Policy Changes</h2>
+        <p class="text-gray-700 leading-relaxed">In accordance with Section 9 of the DPDP Act, 2023, before processing personal data of a child (under 18 years of age) or a person with a disability who has a lawful guardian, Building It Private Limited obtains verifiable consent from the parent or lawful guardian. We strictly prohibit tracking, behavioral monitoring, or targeted advertising directed at children.</p>
+        <p class="text-gray-700 leading-relaxed">We may revise this policy periodically. Material changes will be announced on policies.buildingit.in prior to or upon their effective date, with prior versions retained in our archive.</p>
+      </section>
+
+      <section id="sec-rights" class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">9. Data Principal Rights &amp; Breach Notification</h2>
+        <p class="text-gray-700 leading-relaxed"><strong>Your Statutory Rights:</strong> Under the DPDP Act, 2023 (and equivalent international laws such as GDPR/CCPA), you have the right to: (a) obtain a summary of personal data processed and processing activities; (b) request correction, completion, updating, and erasure of your personal data; (c) withdraw consent at any time as easily as it was given; (d) nominate another individual to exercise your rights in the event of death or incapacity; and (e) seek grievance redressal.</p>
+        <p class="text-gray-700 leading-relaxed"><strong>Personal Data Breach Notification:</strong> In the event of a personal data breach, Building It Private Limited will notify the Data Protection Board of India, CERT-In (within statutory timelines), and affected Data Principals with clear details of the nature of the breach and remedial measures.</p>
+      </section>
+
+      <section id="sec-grievance" class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">10. Rights Exercise, Grievance Redressal &amp; Contact</h2>
+        <div class="overflow-x-auto border border-black/15">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-gray-50 border-b border-black/15 text-xs uppercase tracking-wider text-gray-500">
+              <tr><th class="p-3">Role / Channel</th><th class="p-3">Designated Contact / Portal</th><th class="p-3">Target SLA</th></tr>
+            </thead>
+            <tbody class="divide-y divide-black/10">
+              <tr><td class="p-3 font-semibold">General Privacy Support</td><td class="p-3">privacy@buildingit.in / policies.buildingit.in/support</td><td class="p-3">5–10 business days</td></tr>
+              <tr><td class="p-3 font-semibold">Grievance Officer (India)</td><td class="p-3">grievance@buildingit.in · Building It Private Limited</td><td class="p-3">Within statutory window</td></tr>
+              <tr><td class="p-3 font-semibold">Data Protection Officer / Legal</td><td class="p-3">dpo@buildingit.in / legal@buildingit.in</td><td class="p-3">Per applicable law</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-regulatory" class="pt-8 space-y-3">
+        <h2 class="text-2xl font-bold">11. Regulatory References</h2>
+        <ul class="list-disc pl-6 text-gray-700 space-y-1">
+          <li>Digital Personal Data Protection Act, 2023 (India) &amp; associated rules.</li>
+          <li>Indian Computer Emergency Response Team (CERT-In) Information Security Directions &amp; incident reporting framework.</li>
+        </ul>
+      </section>
+      </div>
     </div>
   </main>
 
   <footer class="bg-black text-white px-6 md:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
     <span>© 2026 Building It Private Limited. All rights reserved.</span>
-    <span>policies.buildingit.in</span>
+    <div class="flex items-center gap-3">
+      <span>Official Payment Gateway Partner:</span>
+      <a href="https://razorpay.com/" target="_blank" rel="noopener noreferrer" class="bg-white px-2.5 py-1 rounded flex items-center">
+        <img src="/images/legal/razorpay-logo.svg" alt="Razorpay" class="h-4 w-auto object-contain" />
+      </a>
+    </div>
   </footer>
+  <script>
+    const tocLinks = document.querySelectorAll('#toc-list a');
+    const sections = document.querySelectorAll('section[id^="sec-"]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach((link) => {
+            link.classList.remove('text-black', 'font-semibold', 'border-l-2', 'border-black', '-ml-[17px]', 'pl-4');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.classList.add('text-black', 'font-semibold', 'border-l-2', 'border-black', '-ml-[17px]', 'pl-4');
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
 </body>
 </html>

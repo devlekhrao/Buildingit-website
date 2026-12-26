@@ -10,13 +10,13 @@
 </head>
 <body class="bg-white text-black min-h-screen flex flex-col">
   <header class="border-b border-black/15 px-6 md:px-12 h-20 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-50">
-    <a href="/" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
+    <a href="/index.html" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
     <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
-      <a href="/" class="hover:text-black">Overview</a>
-      <a href="/privacy" class="hover:text-black">Privacy</a>
-      <a href="/terms" class="hover:text-black">Terms</a>
-      <a href="/billing" class="text-black font-semibold">Billing &amp; Tax</a>
-      <a href="/safety" class="hover:text-black">Data &amp; Safety</a>
+      <a href="/index.html" class="hover:text-black">Overview</a>
+      <a href="/privacy.html" class="hover:text-black">Privacy</a>
+      <a href="/terms.html" class="hover:text-black">Terms</a>
+      <a href="/billing.html" class="text-black font-semibold">Billing &amp; Tax</a>
+      <a href="/safety.html" class="hover:text-black">Data &amp; Safety</a>
     </nav>
     <a href="https://www.buildingit.in" class="text-xs uppercase tracking-widest border border-black/25 px-4 py-2 hover:bg-black hover:text-white transition-colors">buildingit.in →</a>
   </header>
@@ -24,20 +24,75 @@
   <main class="flex-1 max-w-4xl mx-auto px-6 md:px-12 py-16 space-y-12">
     <div>
       <p class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">Commercial &amp; Tax Policy</p>
-      <h1 class="text-5xl font-bold tracking-tight mb-4">Subscriptions, Cancellation &amp; Taxation</h1>
+      <div class="flex items-center gap-5 mb-4">
+        <svg viewBox="0 0 64 64" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="b-clip-billing"><rect x="34" y="30" width="16" height="16" rx="4" /></clipPath></defs>
+          <rect x="6" y="14" width="52" height="36" rx="6" fill="#000000"/>
+          <line x1="6" y1="26" x2="58" y2="26" stroke="#FFFFFF" stroke-width="3"/>
+          <rect x="14" y="34" width="14" height="6" rx="2" fill="#FFFFFF"/>
+          <image href="/favicon.svg" x="32" y="28" width="20" height="20" clip-path="url(#b-clip-billing)" />
+        </svg>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">Subscriptions, Cancellation &amp; Taxation</h1>
+      </div>
       <p class="text-gray-600 text-lg">Clear commercial terms governing recurring subscriptions, cancellations, refunds, and statutory taxation.</p>
     </div>
 
     <div class="space-y-10 divide-y divide-black/15">
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">01. Subscriptions &amp; Billing Cycles</h2><p class="text-gray-700 leading-relaxed">Monthly, annual, and enterprise plans renew automatically unless canceled prior to the renewal date. Pricing changes are notified 30 days in advance.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">02. Cancellation &amp; Refunds</h2><p class="text-gray-700 leading-relaxed">Cancel anytime via workspace settings or billing@buildingit.in. Access continues until the end of the current paid period. Partial-month refunds are not issued unless required by law.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">03. Taxation, GST &amp; Invoicing</h2><p class="text-gray-700 leading-relaxed">Fees exclude applicable GST, VAT, or sales taxes. Indian business customers may provide a valid GSTIN prior to invoicing for input tax credit.</p></section>
+      <section class="pt-8 space-y-3">
+        <h2 class="text-2xl font-bold">01. Subscriptions, Auto-Renewals &amp; RBI e-Mandates</h2>
+        <p class="text-gray-700 leading-relaxed">Monthly, annual, and enterprise plans renew automatically unless canceled prior to the renewal date. In compliance with <strong>Reserve Bank of India (RBI) recurring payment / e-Mandate guidelines</strong>, pre-debit notifications are sent prior to recurring charges via <strong>Razorpay</strong>, and customers may modify or revoke mandates at any time.</p>
+      </section>
+
+      <section class="pt-8 space-y-3">
+        <h2 class="text-2xl font-bold">02. Cancellation, Refunds &amp; Chargebacks</h2>
+        <p class="text-gray-700 leading-relaxed">Cancel anytime via workspace settings or <strong>billing@buildingit.in</strong>. Access continues until the end of the current paid period. Approved refunds are processed back to the original payment method within <strong>5–7 business days</strong> via Razorpay, in accordance with the <strong>Consumer Protection (E-Commerce) Rules, 2020</strong>. For payment disputes or chargebacks, contact <strong>billing@buildingit.in</strong> or <a href="https://razorpay.com/grievances/" target="_blank" rel="noopener noreferrer" class="underline">Razorpay Grievances</a>.</p>
+      </section>
+
+      <section class="pt-8 space-y-3">
+        <h2 class="text-2xl font-bold">03. Indian Taxation, GST, SAC Codes &amp; TDS</h2>
+        <p class="text-gray-700 leading-relaxed">Under the <strong>Central Goods and Services Tax (CGST) Act, 2017</strong> and <strong>IGST Act, 2017</strong>, digital, SaaS, and cloud services supplied by Building It Private Limited are subject to <strong>18% GST</strong> (SAC 998314 / 998439) unless exempt. B2B customers must provide a valid 15-digit <strong>GSTIN</strong> prior to invoicing to claim Input Tax Credit (ITC). Where applicable under the <strong>Income Tax Act, 1961</strong>, enterprise customers deducting TDS must share Form 16A / TDS certificates with <strong>billing@buildingit.in</strong>.</p>
+      </section>
+
+      <section class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">04. App-Wise Billing &amp; Tax Matrix (Nine Applications)</h2>
+        <p class="text-sm text-gray-600">Rather than maintaining fragmented billing contracts, this matrix governs all nine (9) applications under Building It Private Limited:</p>
+        <div class="overflow-x-auto border border-black/15">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-gray-50 border-b border-black/15 text-xs uppercase tracking-wider text-gray-500">
+              <tr><th class="p-3">Application</th><th class="p-3">Billing Status</th><th class="p-3">Payment Gateway</th><th class="p-3">SAC / GST</th></tr>
+            </thead>
+            <tbody class="divide-y divide-black/10">
+              <tr><td class="p-3 font-semibold">Three Pillars</td><td class="p-3">Paid Checkout Enabled</td><td class="p-3">Razorpay</td><td class="p-3 font-mono text-xs">998314 · 18% GST</td></tr>
+              <tr><td class="p-3 font-semibold">Jyanipur</td><td class="p-3">Paid Checkout Enabled</td><td class="p-3">Razorpay</td><td class="p-3 font-mono text-xs">998314 · 18% GST</td></tr>
+              <tr><td class="p-3 font-semibold">givemetea*</td><td class="p-3">Paid Checkout Enabled</td><td class="p-3">Razorpay</td><td class="p-3 font-mono text-xs">998439 · 18% GST</td></tr>
+              <tr><td class="p-3 font-semibold">Bitmate</td><td class="p-3">Paid Checkout Enabled</td><td class="p-3">Razorpay</td><td class="p-3 font-mono text-xs">998314 · 18% GST</td></tr>
+              <tr><td class="p-3 font-semibold">Empty OS</td><td class="p-3">Under Development (No Paid Checkout)</td><td class="p-3">—</td><td class="p-3 font-mono text-xs">N/A</td></tr>
+              <tr><td class="p-3 font-semibold">Black Hole Browser</td><td class="p-3">Under Development (No Paid Checkout)</td><td class="p-3">—</td><td class="p-3 font-mono text-xs">N/A</td></tr>
+              <tr><td class="p-3 font-semibold">ZX</td><td class="p-3">Under Development (No Paid Checkout)</td><td class="p-3">—</td><td class="p-3 font-mono text-xs">N/A</td></tr>
+              <tr><td class="p-3 font-semibold">Grid</td><td class="p-3">Under Development (No Paid Checkout)</td><td class="p-3">—</td><td class="p-3 font-mono text-xs">N/A</td></tr>
+              <tr><td class="p-3 font-semibold">FirstFeedback</td><td class="p-3">Under Development (No Paid Checkout)</td><td class="p-3">—</td><td class="p-3 font-mono text-xs">N/A</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="pt-8">
+        <div class="border border-black/15 bg-gray-50 p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-sm text-gray-700">Official Payment Gateway Partner: <strong>Razorpay</strong> (<a href="https://razorpay.com/privacy/" target="_blank" rel="noopener noreferrer" class="underline">Privacy</a> · <a href="https://razorpay.com/terms/" target="_blank" rel="noopener noreferrer" class="underline">Terms</a>)</div>
+          <img src="/images/legal/razorpay-logo.svg" alt="Razorpay" class="h-6 w-auto object-contain" />
+        </div>
+      </section>
     </div>
   </main>
 
   <footer class="bg-black text-white px-6 md:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
     <span>© 2026 Building It Private Limited. All rights reserved.</span>
-    <span>policies.buildingit.in</span>
+    <div class="flex items-center gap-3">
+      <span>Official Payment Gateway Partner:</span>
+      <a href="https://razorpay.com/" target="_blank" rel="noopener noreferrer" class="bg-white px-2.5 py-1 rounded flex items-center">
+        <img src="/images/legal/razorpay-logo.svg" alt="Razorpay" class="h-4 w-auto object-contain" />
+      </a>
+    </div>
   </footer>
 </body>
 </html>

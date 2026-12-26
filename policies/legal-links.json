@@ -1,0 +1,10 @@
+{
+  "RAZORPAY_PRIVACY_URL": "https://razorpay.com/privacy/",
+  "RAZORPAY_TERMS_URL": "https://razorpay.com/terms/",
+  "RAZORPAY_GRIEVANCE_URL": "https://razorpay.com/grievances/",
+  "LEGAL_ENTITY_NAME": "Building It Private Limited",
+  "GSTIN": "[PENDING_GSTIN]",
+  "CIN": "[PENDING_CIN]",
+  "SUPPORT_EMAIL": "support@buildingit.in",
+  "GRIEVANCE_EMAIL": "grievance@buildingit.in"
+}

@@ -1,0 +1,21 @@
+export const LEGAL_LINKS = {
+  RAZORPAY_PRIVACY_URL: "https://razorpay.com/privacy/",
+  RAZORPAY_TERMS_URL: "https://razorpay.com/terms/",
+  RAZORPAY_GRIEVANCE_URL: "https://razorpay.com/grievances/",
+  LEGAL_ENTITY_NAME: "Building It Private Limited",
+  GSTIN: "[PENDING_GSTIN]",
+  CIN: "[PENDING_CIN]",
+  SUPPORT_EMAIL: "support@buildingit.in",
+  GRIEVANCE_EMAIL: "grievance@buildingit.in",
+  APP_LIST: [
+    { id: "empty", name: "Empty OS", paidCheckoutEnabled: false },
+    { id: "blackhole", name: "Black Hole Browser", paidCheckoutEnabled: false },
+    { id: "threepillars", name: "Three Pillars", paidCheckoutEnabled: true },
+    { id: "jyanipur", name: "Jyanipur", paidCheckoutEnabled: true },
+    { id: "zx", name: "ZX", paidCheckoutEnabled: false },
+    { id: "grid", name: "Grid", paidCheckoutEnabled: false },
+    { id: "firstfeedback", name: "FirstFeedback", paidCheckoutEnabled: false },
+    { id: "givemetea", name: "givemetea*", paidCheckoutEnabled: true },
+    { id: "bitmate", name: "Bitmate", paidCheckoutEnabled: true },
+  ],
+} as const;

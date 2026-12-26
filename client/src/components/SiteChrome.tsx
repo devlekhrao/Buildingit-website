@@ -14,7 +14,6 @@ const isLocalhost =
 const NAV_LINKS = [
   { label: "Home", href: "/", external: false },
   { label: "Apps", href: "/apps", external: false },
-  { label: "Ecosystem", href: "/ecosystem", external: false },
   { label: "Founders", href: "/founders", external: false },
 ];
 
@@ -224,7 +223,7 @@ export function SiteChrome({ children }: SiteChromeProps) {
 
           <div className="px-8 md:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono tracking-widest uppercase text-gray-500">
             <span>© {new Date().getFullYear()} Building It Private Limited. All rights reserved.</span>
-            <span>Super-Intelligence Across Every Business Domain.</span>
+            <span>Official Payment Gateway Partner: Razorpay (Three Pillars, Jyanipur, givemetea*, Bitmate).</span>
           </div>
         </footer>
       </div>

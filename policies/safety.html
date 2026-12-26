@@ -10,13 +10,13 @@
 </head>
 <body class="bg-white text-black min-h-screen flex flex-col">
   <header class="border-b border-black/15 px-6 md:px-12 h-20 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-50">
-    <a href="/" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
+    <a href="/index.html" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
     <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
-      <a href="/" class="hover:text-black">Overview</a>
-      <a href="/privacy" class="hover:text-black">Privacy</a>
-      <a href="/terms" class="hover:text-black">Terms</a>
-      <a href="/billing" class="hover:text-black">Billing &amp; Tax</a>
-      <a href="/safety" class="text-black font-semibold">Data &amp; Safety</a>
+      <a href="/index.html" class="hover:text-black">Overview</a>
+      <a href="/privacy.html" class="hover:text-black">Privacy</a>
+      <a href="/terms.html" class="hover:text-black">Terms</a>
+      <a href="/billing.html" class="hover:text-black">Billing &amp; Tax</a>
+      <a href="/safety.html" class="text-black font-semibold">Data &amp; Safety</a>
     </nav>
     <a href="https://www.buildingit.in" class="text-xs uppercase tracking-widest border border-black/25 px-4 py-2 hover:bg-black hover:text-white transition-colors">buildingit.in →</a>
   </header>
@@ -24,20 +24,80 @@
   <main class="flex-1 max-w-4xl mx-auto px-6 md:px-12 py-16 space-y-12">
     <div>
       <p class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">Security &amp; Shared Responsibility</p>
-      <h1 class="text-5xl font-bold tracking-tight mb-4">Customer Data &amp; Product Safety</h1>
+      <div class="flex items-center gap-5 mb-4">
+        <svg viewBox="0 0 64 64" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="b-clip-safety"><rect x="22" y="32" width="20" height="20" rx="5" /></clipPath></defs>
+          <rect x="12" y="28" width="40" height="28" rx="6" fill="#000000"/>
+          <path d="M20 28V20C20 13.4 25.4 8 32 8C38.6 8 44 13.4 44 20V28" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+          <image href="/favicon.svg" x="19" y="29" width="26" height="26" clip-path="url(#b-clip-safety)" />
+        </svg>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">Customer Data &amp; Product Safety</h1>
+      </div>
       <p class="text-gray-600 text-lg">How we engineer safe systems and how users should operate their accounts and workspaces safely.</p>
     </div>
 
     <div class="space-y-10 divide-y divide-black/15">
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">01. Customer Data Governance</h2><p class="text-gray-700 leading-relaxed">Organizations retain 100% ownership of their data. Tenant workspaces are isolated cryptographically and never used to train public foundation models without explicit opt-in.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">02. How We Make Products Safe</h2><p class="text-gray-700 leading-relaxed">TLS 1.3+ transport encryption, AES-256 storage encryption, Black Hole Browser volatile-memory isolation, least-privilege RBAC, and continuous threat defense.</p></section>
-      <section class="pt-8 space-y-3"><h2 class="text-2xl font-bold">03. How Users Stay Safe</h2><p class="text-gray-700 leading-relaxed">Use strong passkeys/MFA on your Empty Account, independently verify AI-generated outputs for critical engineering or financial decisions, and report vulnerabilities to security@buildingit.in.</p></section>
+      <section class="pt-8 space-y-3">
+        <h2 class="text-2xl font-bold">01. Customer Data Governance &amp; DPDP Act, 2023 Compliance</h2>
+        <p class="text-gray-700 leading-relaxed">Organizations and individual users retain 100% ownership of all customer data, construction blueprints, financial ledgers, and feedback payloads processed across Building It Private Limited’s nine (9) applications. Tenant workspaces are logically and cryptographically isolated so one customer’s data is never accessible to another.</p>
+        <p class="text-gray-700 leading-relaxed">In compliance with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act, 2023)</strong>, private enterprise workspace data is never used to train public foundation models without explicit, affirmative opt-in.</p>
+      </section>
+
+      <section class="pt-8 space-y-3">
+        <h2 class="text-2xl font-bold">02. How We Make Our Products Safe (IT Act &amp; SPDI Rules)</h2>
+        <p class="text-gray-700 leading-relaxed">Under Section 43A of the <strong>Information Technology Act, 2000</strong> and the <strong>IT (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011</strong>, we implement defense-in-depth controls across our ecosystem:</p>
+        <ul class="list-disc pl-6 text-gray-700 space-y-1.5">
+          <li><strong>Transport &amp; Storage Encryption:</strong> TLS 1.3+ in transit and AES-256 encryption at rest with hardware-backed key management.</li>
+          <li><strong>Zero-Telemetry &amp; Memory Isolation:</strong> Black Hole Browser executes sessions in volatile memory with zero persistent browsing telemetry.</li>
+          <li><strong>Access Governance:</strong> Least-privilege Role-Based Access Control (RBAC), mandatory Multi-Factor Authentication (MFA), and immutable audit logs.</li>
+        </ul>
+      </section>
+
+      <section class="pt-8 space-y-3">
+        <h2 class="text-2xl font-bold">03. CERT-In Incident Reporting &amp; Breach Response</h2>
+        <p class="text-gray-700 leading-relaxed">In accordance with the <strong>Indian Computer Emergency Response Team (CERT-In) Directions, 2022</strong>, Building It Private Limited maintains synchronized NTP system logs, 180-day security log retention, and a 24/7 incident response protocol to report qualifying cybersecurity incidents to CERT-In within <strong>6 hours</strong> of noticing or being brought to notice, alongside statutory notifications to the Data Protection Board of India and affected users.</p>
+      </section>
+
+      <section class="pt-8 space-y-3">
+        <h2 class="text-2xl font-bold">04. How Users Need to Use Our Products Safely</h2>
+        <p class="text-gray-700 leading-relaxed">Security is a shared responsibility. Users and enterprise administrators must: (a) enable hardware passkeys or MFA on their BuildingIt / Empty Account; (b) never share cryptographic recovery keys or API tokens; (c) independently verify AI-generated outputs before relying on them for structural engineering, medical, legal, or financial decisions; and (d) report suspected vulnerabilities immediately to <strong>security@buildingit.in</strong>.</p>
+      </section>
+
+      <section class="pt-8 space-y-4">
+        <h2 class="text-2xl font-bold">05. Subprocessor &amp; Data Registry</h2>
+        <div class="overflow-x-auto border border-black/15">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-gray-50 border-b border-black/15 text-xs uppercase tracking-wider text-gray-500">
+              <tr><th class="p-3">Subprocessor</th><th class="p-3">Role</th><th class="p-3">Data Processed</th><th class="p-3">Region</th></tr>
+            </thead>
+            <tbody class="divide-y divide-black/10">
+              <tr>
+                <td class="p-3 font-semibold flex items-center gap-2"><img src="/images/legal/razorpay-logo.svg" alt="Razorpay" class="h-4 w-auto object-contain" /></td>
+                <td class="p-3">Payment Gateway / Processor</td>
+                <td class="p-3">Transaction metadata &amp; billing status</td>
+                <td class="p-3">India / per gateway terms</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">BuildingIt Cloud &amp; Identity</td>
+                <td class="p-3">Core Hosting &amp; Empty SSO</td>
+                <td class="p-3">Encrypted workspace &amp; auth metadata</td>
+                <td class="p-3">India / Distributed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer class="bg-black text-white px-6 md:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
     <span>© 2026 Building It Private Limited. All rights reserved.</span>
-    <span>policies.buildingit.in</span>
+    <div class="flex items-center gap-3">
+      <span>Official Payment Gateway Partner:</span>
+      <a href="https://razorpay.com/" target="_blank" rel="noopener noreferrer" class="bg-white px-2.5 py-1 rounded flex items-center">
+        <img src="/images/legal/razorpay-logo.svg" alt="Razorpay" class="h-4 w-auto object-contain" />
+      </a>
+    </div>
   </footer>
 </body>
 </html>

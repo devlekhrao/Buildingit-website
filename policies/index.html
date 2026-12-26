@@ -16,13 +16,13 @@
 </head>
 <body class="bg-white text-black min-h-screen flex flex-col">
   <header class="border-b border-black/15 px-6 md:px-12 h-20 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-50">
-    <a href="/" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
+    <a href="/index.html" class="flex items-center gap-3"><img src="/logo.png" alt="buildingit" class="h-7 object-contain" /><span class="text-sm font-medium text-gray-500">Policies</span></a>
     <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
-      <a href="/" class="text-black font-semibold">Overview</a>
-      <a href="/privacy" class="hover:text-black">Privacy</a>
-      <a href="/terms" class="hover:text-black">Terms</a>
-      <a href="/billing" class="hover:text-black">Billing &amp; Tax</a>
-      <a href="/safety" class="hover:text-black">Data &amp; Safety</a>
+      <a href="/index.html" class="text-black font-semibold">Overview</a>
+      <a href="/privacy.html" class="hover:text-black">Privacy</a>
+      <a href="/terms.html" class="hover:text-black">Terms</a>
+      <a href="/billing.html" class="hover:text-black">Billing &amp; Tax</a>
+      <a href="/safety.html" class="hover:text-black">Data &amp; Safety</a>
     </nav>
     <a href="https://www.buildingit.in" class="text-xs uppercase tracking-widest border border-black/25 px-4 py-2 hover:bg-black hover:text-white transition-colors">buildingit.in →</a>
   </header>
@@ -37,29 +37,64 @@
     </section>
 
     <section class="grid grid-cols-1 md:grid-cols-2">
-      <a href="/privacy" class="group p-8 md:p-12 border-b md:border-r border-black/15 hover:bg-black hover:text-white transition-colors flex flex-col justify-between min-h-[240px]">
-        <div class="flex justify-between text-xs uppercase tracking-widest text-gray-400"><span>Document 01</span><span>→</span></div>
+      <a href="/privacy.html" class="group p-8 md:p-12 border-b md:border-r border-black/15 hover:bg-black hover:text-white transition-colors flex flex-col justify-between min-h-[260px]">
+        <div class="flex justify-between items-center text-xs uppercase tracking-widest text-gray-400">
+          <span>Document 01</span>
+          <svg viewBox="0 0 64 72" class="w-12 h-14 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="b-clip-card"><rect x="19" y="23" width="26" height="26" rx="7" /></clipPath>
+            </defs>
+            <path d="M32 4L58 14V34C58 50.5 46.8 63.8 32 69C17.2 63.8 6 50.5 6 34V14L32 4Z" fill="currentColor" />
+            <image href="/favicon.svg" x="15" y="19" width="34" height="34" clip-path="url(#b-clip-card)" />
+          </svg>
+        </div>
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold mb-3">Privacy Policy</h2>
-          <p class="text-sm sm:text-base text-gray-600 group-hover:text-gray-300">How buildingit collects, uses, encrypts, exports, and deletes information across all 08 platforms.</p>
+          <p class="text-sm sm:text-base text-gray-600 group-hover:text-gray-300">How BuildingIt collects, uses, encrypts, exports, and deletes information across all 09 platforms.</p>
         </div>
       </a>
-      <a href="/terms" class="group p-8 md:p-12 border-b border-black/15 hover:bg-black hover:text-white transition-colors flex flex-col justify-between min-h-[240px]">
-        <div class="flex justify-between text-xs uppercase tracking-widest text-gray-400"><span>Document 02</span><span>→</span></div>
+      <a href="/terms.html" class="group p-8 md:p-12 border-b border-black/15 hover:bg-black hover:text-white transition-colors flex flex-col justify-between min-h-[260px]">
+        <div class="flex justify-between items-center text-xs uppercase tracking-widest text-gray-400">
+          <span>Document 02</span>
+          <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><clipPath id="b-clip-terms-card"><rect x="20" y="12" width="24" height="24" rx="6" /></clipPath></defs>
+            <rect x="12" y="6" width="40" height="52" rx="6" fill="currentColor"/>
+            <image href="/favicon.svg" x="16" y="8" width="32" height="32" clip-path="url(#b-clip-terms-card)" />
+            <line x1="22" y1="42" x2="42" y2="42" stroke="#FFFFFF" class="group-hover:stroke-black" stroke-width="3" stroke-linecap="round"/>
+            <line x1="22" y1="49" x2="34" y2="49" stroke="#FFFFFF" class="group-hover:stroke-black" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold mb-3">Terms of Service</h2>
-          <p class="text-sm sm:text-base text-gray-600 group-hover:text-gray-300">Operational rules, Empty Account responsibilities, intellectual property, warranties, and liability.</p>
+          <p class="text-sm sm:text-base text-gray-600 group-hover:text-gray-300">Operational rules, BuildingIt Account responsibilities, intellectual property, warranties, and liability.</p>
         </div>
       </a>
-      <a href="/billing" class="group p-8 md:p-12 border-b md:border-b-0 md:border-r border-black/15 hover:bg-black hover:text-white transition-colors flex flex-col justify-between min-h-[240px]">
-        <div class="flex justify-between text-xs uppercase tracking-widest text-gray-400"><span>Document 03</span><span>→</span></div>
+      <a href="/billing.html" class="group p-8 md:p-12 border-b md:border-b-0 md:border-r border-black/15 hover:bg-black hover:text-white transition-colors flex flex-col justify-between min-h-[260px]">
+        <div class="flex justify-between items-center text-xs uppercase tracking-widest text-gray-400">
+          <span>Document 03</span>
+          <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><clipPath id="b-clip-billing-card"><rect x="34" y="30" width="16" height="16" rx="4" /></clipPath></defs>
+            <rect x="6" y="14" width="52" height="36" rx="6" fill="currentColor"/>
+            <line x1="6" y1="26" x2="58" y2="26" stroke="#FFFFFF" class="group-hover:stroke-black" stroke-width="3"/>
+            <rect x="14" y="34" width="14" height="6" rx="2" fill="#FFFFFF" class="group-hover:fill-black"/>
+            <image href="/favicon.svg" x="32" y="28" width="20" height="20" clip-path="url(#b-clip-billing-card)" />
+          </svg>
+        </div>
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold mb-3">Subscriptions, Cancellation &amp; Taxation</h2>
           <p class="text-sm sm:text-base text-gray-600 group-hover:text-gray-300">Billing cycles, auto-renewal, cancellation windows, refund eligibility, and GST/tax compliance.</p>
         </div>
       </a>
-      <a href="/safety" class="group p-8 md:p-12 hover:bg-black hover:text-white transition-colors flex flex-col justify-between min-h-[240px]">
-        <div class="flex justify-between text-xs uppercase tracking-widest text-gray-400"><span>Document 04</span><span>→</span></div>
+      <a href="/safety.html" class="group p-8 md:p-12 hover:bg-black hover:text-white transition-colors flex flex-col justify-between min-h-[260px]">
+        <div class="flex justify-between items-center text-xs uppercase tracking-widest text-gray-400">
+          <span>Document 04</span>
+          <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><clipPath id="b-clip-safety-card"><rect x="22" y="32" width="20" height="20" rx="5" /></clipPath></defs>
+            <rect x="12" y="28" width="40" height="28" rx="6" fill="currentColor"/>
+            <path d="M20 28V20C20 13.4 25.4 8 32 8C38.6 8 44 13.4 44 20V28" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <image href="/favicon.svg" x="19" y="29" width="26" height="26" clip-path="url(#b-clip-safety-card)" />
+          </svg>
+        </div>
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold mb-3">Customer Data &amp; Product Safety</h2>
           <p class="text-sm sm:text-base text-gray-600 group-hover:text-gray-300">How we engineer safe products (encryption, zero-telemetry, RBAC) and how users should use them safely.</p>
@@ -70,7 +105,12 @@
 
   <footer class="bg-black text-white px-6 md:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
     <span>© 2026 Building It Private Limited. All rights reserved.</span>
-    <span>policies.buildingit.in</span>
+    <div class="flex items-center gap-3">
+      <span>Official Payment Gateway Partner:</span>
+      <a href="https://razorpay.com/" target="_blank" rel="noopener noreferrer" class="bg-white px-2.5 py-1 rounded flex items-center">
+        <img src="/images/legal/razorpay-logo.svg" alt="Razorpay" class="h-4 w-auto object-contain" />
+      </a>
+    </div>
   </footer>
 </body>
 </html>

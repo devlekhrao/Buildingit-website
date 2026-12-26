@@ -308,20 +308,20 @@ export default function Home() {
 
         <div className="md:col-span-7 p-8 md:p-16 lg:p-24 flex flex-col justify-center text-lg md:text-xl font-normal text-gray-700 space-y-8 leading-relaxed">
           <p>
-            The world operates in disconnected fragments. Businesses run on isolated tools, construction sites rely on manual coordination, and digital networks remain siloed.
+            Our vision is to build the super-intelligence application for every business domain and provide the best unified ecosystem—where operating systems, enterprise software, construction, commerce, and digital networks work together seamlessly.
           </p>
           <p>
-            We established Building It Private Limited to explore new opportunities at the intersection of software, infrastructure, and intelligence. Our goal is to build a unified super-intelligence application that integrates seamlessly into every business domain.
+            At Building It Private Limited, we are continuously exploring new opportunities across industries to deliver practical, high-impact tools that elevate how teams and individuals work.
           </p>
           <p>
-            From Empty OS and Black Hole Browser to Three Pillars, Jyanipur, ZX, Grid, and FirstFeedback—every venture we launch is a building block toward an interconnected global operating system.
+            From Empty OS and Black Hole Browser to Three Pillars, Jyanipur, ZX, Grid, FirstFeedback, givemetea*, and Bitmate—every application is built to strengthen one connected ecosystem.
           </p>
           <div className="pt-8 mt-8 border-t border-black/10">
             <p className="font-semibold tracking-tight text-black">
               If the world needs it, we are building it.
             </p>
             <p className="text-sm font-mono text-gray-500 uppercase tracking-widest mt-2">
-              — The Board of Directors
+              — Building It Private Limited
             </p>
           </div>
         </div>
