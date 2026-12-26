@@ -100,7 +100,7 @@ export default function Home() {
       <section className="border-b border-black/15 w-full relative blueprint-bg-light">
         <div className="px-6 py-16 sm:p-12 md:p-16 lg:p-24 flex flex-col justify-center min-h-[60vh] md:min-h-[82vh]">
           <p className="text-gray-500 font-mono text-xs md:text-sm tracking-[0.2em] uppercase mb-5 md:mb-6">
-            buildingit Private Limited — Exploring New Opportunities
+            Building It Private Limited — Exploring New Opportunities
           </p>
           <h1 className="text-4xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-bold tracking-display leading-[0.95] md:leading-[0.92] text-black max-w-6xl mb-6 md:mb-8">
             Building super-intelligence for every business domain.
@@ -311,7 +311,7 @@ export default function Home() {
             The world operates in disconnected fragments. Businesses run on isolated tools, construction sites rely on manual coordination, and digital networks remain siloed.
           </p>
           <p>
-            We established buildingit Private Limited to explore new opportunities at the intersection of software, infrastructure, and intelligence. Our goal is to build a unified super-intelligence application that integrates seamlessly into every business domain.
+            We established Building It Private Limited to explore new opportunities at the intersection of software, infrastructure, and intelligence. Our goal is to build a unified super-intelligence application that integrates seamlessly into every business domain.
           </p>
           <p>
             From Empty OS and Black Hole Browser to Three Pillars, Jyanipur, ZX, Grid, and FirstFeedback—every venture we launch is a building block toward an interconnected global operating system.

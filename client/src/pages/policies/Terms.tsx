@@ -7,7 +7,7 @@ const SECTIONS = [
     title: "What's Covered in These Terms",
     paragraphs: [
       "We know it's tempting to skip these Terms of Service, but it's important to establish what you can expect from us as you use buildingit services, and what we expect from you.",
-      "These Terms of Service reflect the way buildingit Private Limited's business works, the laws that apply to our company, and our commitment to building unified super-intelligence across every business domain. They define your relationship with us as you interact with Empty OS, Black Hole Browser, Three Pillars, Jyanipur, ZX, Grid, and FirstFeedback.",
+      "These Terms of Service reflect the way Building It Private Limited's business works, the laws that apply to our company, and our commitment to building unified super-intelligence across every business domain. They define your relationship with us as you interact with Empty OS, Black Hole Browser, Three Pillars, Jyanipur, ZX, Grid, and FirstFeedback.",
       "Understanding these terms is important because, by accessing or using our services, you're agreeing to these terms. Besides these terms, we also publish a Privacy Policy. Although it's not part of these terms, we encourage you to read it to better understand how you can update, manage, export, and delete your information.",
     ],
   },
@@ -16,7 +16,7 @@ const SECTIONS = [
     num: "02",
     title: "Service Provider & Age Requirements",
     paragraphs: [
-      "Service Provider: buildingit services are provided by, and you're contracting with, buildingit Private Limited, organized and operating under applicable corporate and technology laws.",
+      "Service Provider: buildingit services are provided by, and you're contracting with, Building It Private Limited, organized and operating under applicable corporate and technology laws.",
       "Age Requirements: If you're under the age required to manage your own Empty Account, you must have your parent or legal guardian's permission to use an Empty Account. Please have your parent or legal guardian read these terms with you.",
       "If you're a parent or legal guardian, and you allow your child to use the services, then these terms apply to you and you're responsible for your child's activity on the services.",
     ],
@@ -122,7 +122,7 @@ export default function Terms() {
           Terms of Service
         </h1>
         <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-          Operational framework, licensing parameters, intellectual property rights, and liability standards governing buildingit Private Limited and all 07 subsidiary platforms.
+          Operational framework, licensing parameters, intellectual property rights, and liability standards governing Building It Private Limited and all 07 subsidiary platforms.
         </p>
       </section>
 

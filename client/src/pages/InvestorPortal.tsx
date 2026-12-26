@@ -5,7 +5,7 @@ import { Link } from "wouter";
 const METRICS = [
   { label: "Operating Subsidiaries", value: "07", note: "Across OS, Web, SaaS, AEC & Commerce" },
   { label: "Core Architecture", value: "100%", note: "Unified Empty Identity & Mesh" },
-  { label: "Governance", value: "Private", note: "buildingit Private Limited" },
+  { label: "Governance", value: "Private", note: "Building It Private Limited" },
 ];
 
 export default function InvestorPortal() {
@@ -21,7 +21,7 @@ export default function InvestorPortal() {
           Investor Portal.
         </h1>
         <p className="text-lg md:text-xl text-gray-600 max-w-2xl leading-relaxed">
-          Dedicated briefings, subsidiary telemetry, and capital allocation reports for institutional partners and accredited stakeholders of buildingit Private Limited.
+          Dedicated briefings, subsidiary telemetry, and capital allocation reports for institutional partners and accredited stakeholders of Building It Private Limited.
         </p>
       </section>
 

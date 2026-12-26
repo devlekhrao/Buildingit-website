@@ -78,11 +78,11 @@ export function SiteChrome({ children }: SiteChromeProps) {
         {/* NAVBAR */}
         <header className="grid grid-cols-1 md:grid-cols-12 border-b border-black/15 w-full sticky top-0 bg-white/95 backdrop-blur-md z-50 min-h-16 md:h-20">
           <div className="md:col-span-3 md:border-r border-black/15 px-5 md:px-8 h-16 md:h-full flex items-center justify-between md:justify-start">
-            <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center">
               <img
                 src="/logo.png"
                 alt="buildingit"
-                className="h-7 md:h-9 object-contain cursor-pointer"
+                className="h-7 md:h-9 w-auto object-contain object-left block cursor-pointer"
               />
             </Link>
             <button
@@ -172,15 +172,15 @@ export function SiteChrome({ children }: SiteChromeProps) {
         <footer className="w-full bg-black text-white border-t border-black/15">
           <div className="grid grid-cols-1 md:grid-cols-12 border-b border-white/15">
             <div className="md:col-span-5 border-b md:border-b-0 md:border-r border-white/15 p-8 md:p-12 flex flex-col justify-between gap-6">
-              <Link href="/">
+              <Link href="/" className="inline-flex items-center">
                 <img
                   src="/logo.png"
                   alt="buildingit"
-                  className="h-8 object-contain invert cursor-pointer"
+                  className="h-8 w-auto object-contain object-left invert block cursor-pointer"
                 />
               </Link>
               <p className="text-sm text-gray-400 max-w-sm leading-relaxed">
-                buildingit Private Limited is a technology holding company building a unified super-intelligence application across every business domain.
+                Building It Private Limited is a technology holding company building a unified super-intelligence application across every business domain.
               </p>
             </div>
 
@@ -223,7 +223,7 @@ export function SiteChrome({ children }: SiteChromeProps) {
           </div>
 
           <div className="px-8 md:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono tracking-widest uppercase text-gray-500">
-            <span>© {new Date().getFullYear()} buildingit Private Limited. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Building It Private Limited. All rights reserved.</span>
             <span>Super-Intelligence Across Every Business Domain.</span>
           </div>
         </footer>

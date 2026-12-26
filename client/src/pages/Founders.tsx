@@ -30,17 +30,17 @@ export default function Founders() {
         </p>
         <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-display leading-[1.02] text-black max-w-5xl mb-8">
           When the world needs it, <br className="hidden sm:block" />
-          <span className="inline-flex flex-wrap items-center gap-4 mt-2">
+          <span className="inline-flex flex-wrap items-center gap-3 sm:gap-4 mt-2">
             <span>we are</span>
             <img
               src="/logo.png"
               alt="buildingit"
-              className="h-10 sm:h-14 md:h-16 lg:h-20 object-contain inline-block"
+              className="h-9 sm:h-12 md:h-14 lg:h-[4.5rem] w-auto object-contain inline-block -translate-y-[2px] sm:-translate-y-[4px]"
             />
           </span>
         </h1>
         <p className="text-lg md:text-xl text-gray-600 max-w-2xl leading-relaxed">
-          buildingit Private Limited was founded on a simple thesis: the next era of global technology belongs to unified, super-intelligent operating systems—not scattered apps.
+          Building It Private Limited was founded on a simple thesis: the next era of global technology belongs to unified, super-intelligent operating systems—not scattered apps.
         </p>
       </section>
 
@@ -126,11 +126,11 @@ export default function Founders() {
             Modern software is broken into thousands of incompatible silos. Businesses juggle dozens of disconnected SaaS tools; users surrender their privacy across fragmented browsers and networks; physical industries like construction still run on decades-old workflows.
           </p>
           <p>
-            We started buildingit to architect the connective tissue—and ultimately a super-intelligence application that operates across every business domain. From Empty OS and Black Hole Browser to Three Pillars, Jyanipur, ZX, Grid, FirstFeedback, and givemetea*, each venture solves a critical layer of the stack.
+            We started buildingit to architect the connective tissue—and ultimately a super-intelligence application that operates across every business domain. From Empty OS and Black Hole Browser to Three Pillars, Jyanipur, ZX, Grid, FirstFeedback, givemetea*, and Bitmate, each venture solves a critical layer of the stack.
           </p>
           <div className="pt-6 border-t border-black/10 flex items-center justify-between">
             <span className="text-xs font-mono uppercase tracking-widest text-gray-500">
-              — The Founders, buildingit Private Limited
+              — The Founders, Building It Private Limited
             </span>
             <Link
               href="/apps"

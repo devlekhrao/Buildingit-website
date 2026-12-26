@@ -33,13 +33,13 @@ export default function PoliciesHub() {
     <SiteChrome>
       <section className="border-b border-black/15 blueprint-bg-light p-8 md:p-16 lg:p-24 bg-white">
         <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">
-          buildingit Private Limited · Legal &amp; Governance
+          Building It Private Limited · Legal &amp; Governance
         </p>
         <h1 className="text-5xl sm:text-7xl font-bold tracking-display text-black mb-6">
           Policies &amp; Legal
         </h1>
         <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-          Complete legal, billing, taxation, customer data, and product safety documentation governing buildingit Private Limited and its operating subsidiaries.
+          Complete legal, billing, taxation, customer data, and product safety documentation governing Building It Private Limited and its operating subsidiaries.
         </p>
       </section>
 

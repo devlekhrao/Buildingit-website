@@ -7,7 +7,7 @@ const SECTIONS = [
     title: "Introduction & Scope",
     paragraphs: [
       "When you use our services, you're trusting us with your information. We understand this is a big responsibility and work hard to protect your information and put you in control.",
-      "This Privacy Policy is meant to help you understand what information buildingit Private Limited ('buildingit', 'we', 'us') collects, why we collect it, and how you can update, manage, export, and delete your information across our ecosystem: Empty OS, Black Hole Browser, Three Pillars, Jyanipur, ZX, Grid, and FirstFeedback.",
+      "This Privacy Policy is meant to help you understand what information Building It Private Limited ('buildingit', 'we', 'us') collects, why we collect it, and how you can update, manage, export, and delete your information across our ecosystem: Empty OS, Black Hole Browser, Three Pillars, Jyanipur, ZX, Grid, and FirstFeedback.",
       "You can use our services in a variety of ways to manage your privacy—by signing in with an Empty Account, using services signed out, or running Black Hole Browser in zero-telemetry ephemeral mode.",
     ],
   },
@@ -91,7 +91,7 @@ const SECTIONS = [
     num: "10",
     title: "Key Terms & Definitions",
     paragraphs: [
-      "Affiliates: Entities belonging to the buildingit Private Limited group. Algorithm: A process or set of rules followed by a computer in performing problem-solving operations.",
+      "Affiliates: Entities belonging to the Building It Private Limited group. Algorithm: A process or set of rules followed by a computer in performing problem-solving operations.",
       "Application Data Cache & Browser Web Storage: Local repositories on a device enabling faster loading and offline operation. Cookies & Pixel Tags: Small files or tags used to recognize browsers and measure interactions.",
       "Empty Account: Unified cryptographic identity across buildingit. IP Address & Referrer URL: Network identifiers and origin URLs transmitted during web requests. Personal Information: Data that personally identifies you, such as name, email, or billing details.",
     ],
@@ -109,7 +109,7 @@ export default function Privacy() {
           Privacy Policy
         </h1>
         <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-          Comprehensive data governance, zero-telemetry commitments, cryptographic security standards, and user rights across buildingit Private Limited and all 07 subsidiary platforms.
+          Comprehensive data governance, zero-telemetry commitments, cryptographic security standards, and user rights across Building It Private Limited and all 07 subsidiary platforms.
         </p>
       </section>
 

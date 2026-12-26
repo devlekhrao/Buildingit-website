@@ -166,7 +166,7 @@ export default function Overview() {
               System Directory.
             </h1>
             <p className="text-xl md:text-2xl font-normal text-gray-400 leading-relaxed max-w-3xl">
-              Centralized operational standards, privacy frameworks, and legal protocols governing the buildingit Private Limited holding ecosystem.
+              Centralized operational standards, privacy frameworks, and legal protocols governing the Building It Private Limited holding ecosystem.
             </p>
           </div>
         </section>
@@ -236,7 +236,7 @@ export default function Overview() {
         */}
         <footer className="grid grid-cols-1 md:grid-cols-12 w-full text-[11px] font-mono tracking-widest uppercase text-gray-500 bg-black border-t border-white/15">
           <div className="md:col-span-3 border-b md:border-b-0 md:border-r border-white/15 p-6 md:p-8 flex items-center">
-            © {new Date().getFullYear()} buildingit Private Limited.
+            © {new Date().getFullYear()} Building It Private Limited.
           </div>
           <div className="md:col-span-6 border-b md:border-b-0 md:border-r border-white/15 p-6 md:p-8 flex items-center gap-8">
             <a href={mainSiteUrl} className="hover:text-white transition-colors cursor-pointer">

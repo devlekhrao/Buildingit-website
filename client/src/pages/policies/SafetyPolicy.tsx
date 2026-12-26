@@ -43,7 +43,7 @@ export default function SafetyPolicy() {
           Customer Data &amp; Product Safety
         </h1>
         <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-          How buildingit Private Limited engineers secure systems—and the shared responsibilities that keep your account, data, and teams safe.
+          How Building It Private Limited engineers secure systems—and the shared responsibilities that keep your account, data, and teams safe.
         </p>
       </section>
 

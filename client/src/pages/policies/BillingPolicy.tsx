@@ -6,7 +6,7 @@ const BILLING_SECTIONS = [
     num: "01",
     title: "Subscriptions & Billing Cycles",
     paragraphs: [
-      "buildingit Private Limited offers monthly, annual, and custom enterprise subscription plans across Three Pillars, Jyanipur, Grid, FirstFeedback, and Empty OS.",
+      "Building It Private Limited offers monthly, annual, and custom enterprise subscription plans across Three Pillars, Jyanipur, Grid, FirstFeedback, and Empty OS.",
       "Subscriptions renew automatically at the end of each billing cycle using your designated payment method unless canceled prior to the renewal date. Pricing changes are communicated at least 30 days in advance.",
     ],
   },
@@ -41,7 +41,7 @@ export default function BillingPolicy() {
           Subscriptions, Cancellation &amp; Taxation
         </h1>
         <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-          Clear commercial terms governing recurring subscriptions, cancellation windows, refunds, and statutory taxation across buildingit Private Limited.
+          Clear commercial terms governing recurring subscriptions, cancellation windows, refunds, and statutory taxation across Building It Private Limited.
         </p>
       </section>
 
