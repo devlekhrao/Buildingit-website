@@ -80,6 +80,15 @@ const VENTURES: Venture[] = [
     metric: "ACTIVE",
     url: "https://givemetea.in",
   },
+  {
+    id: "09",
+    logoKey: "bitmate",
+    name: "Developer & Digital Tools",
+    appName: "Bitmate",
+    desc: "Next-generation developer & digital utility platform engineered for speed and precision.",
+    metric: "ACTIVE",
+    url: "https://bitmate.in",
+  },
 ];
 
 export default function Home() {

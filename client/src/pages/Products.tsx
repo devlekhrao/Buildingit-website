@@ -40,6 +40,15 @@ const PRODUCTS: Product[] = [
     url: "https://givemetea.in",
   },
   {
+    id: "bitmate",
+    name: "Bitmate",
+    sector: "Developer & Digital Tools",
+    description:
+      "Next-generation developer and digital utility platform engineered for speed and precision.",
+    status: "Active",
+    url: "https://bitmate.in",
+  },
+  {
     id: "grid",
     name: "Grid",
     sector: "Digital Commerce & Mesh",

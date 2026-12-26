@@ -20,6 +20,7 @@ const INTRO_LOGOS = [
   { name: "Grid", key: "grid" },
   { name: "FirstFeedback", key: "firstfeedback" },
   { name: "givemetea*", key: "givemetea" },
+  { name: "Bitmate", key: "bitmate" },
 ];
 
 type Stage = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;

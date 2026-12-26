@@ -71,6 +71,17 @@ const DECK_APPS: EcosystemApp[] = [
     url: "https://givemetea.in",
   },
   {
+    id: "bitmate",
+    name: "Bitmate",
+    layer: "Utility Layer · Developer & Digital Tools",
+    status: "Active",
+    logo: "/bitmate_black.png",
+    summary:
+      "Next-generation developer and digital utility platform engineered for speed and precision.",
+    emptyRole: "Unified Empty ID & Developer Workspace Sync",
+    url: "https://bitmate.in",
+  },
+  {
     id: "zx",
     name: "ZX",
     layer: "Network Layer · Social & Protocols",
